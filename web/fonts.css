@@ -1,0 +1,216 @@
+@font-face {
+  font-family: "XFont";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./XFont-Regular-base.woff2") format("woff2");
+  unicode-range: U+0000-D7FF, U+F900-EFFFF;
+}
+
+@font-face {
+  font-family: "XFont";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./XFont-Regular-icons.woff2") format("woff2");
+  unicode-range: U+E000-F8FF, U+F0000-10FFFD;
+}
+
+@font-face {
+  font-family: "XFont";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./XFont-Bold-base.woff2") format("woff2");
+  unicode-range: U+0000-D7FF, U+F900-EFFFF;
+}
+
+@font-face {
+  font-family: "XFont";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./XFont-Bold-icons.woff2") format("woff2");
+  unicode-range: U+E000-F8FF, U+F0000-10FFFD;
+}
+
+@font-face {
+  font-family: "XFont";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./XFont-Italic-base.woff2") format("woff2");
+  unicode-range: U+0000-D7FF, U+F900-EFFFF;
+}
+
+@font-face {
+  font-family: "XFont";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./XFont-Italic-icons.woff2") format("woff2");
+  unicode-range: U+E000-F8FF, U+F0000-10FFFD;
+}
+
+@font-face {
+  font-family: "XFont";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./XFont-BoldItalic-base.woff2") format("woff2");
+  unicode-range: U+0000-D7FF, U+F900-EFFFF;
+}
+
+@font-face {
+  font-family: "XFont";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./XFont-BoldItalic-icons.woff2") format("woff2");
+  unicode-range: U+E000-F8FF, U+F0000-10FFFD;
+}
+
+@font-face {
+  font-family: "XFont Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./XFontMono-Regular-base.woff2") format("woff2");
+  unicode-range: U+0000-D7FF, U+F900-EFFFF;
+}
+
+@font-face {
+  font-family: "XFont Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./XFontMono-Regular-icons.woff2") format("woff2");
+  unicode-range: U+E000-F8FF, U+F0000-10FFFD;
+}
+
+@font-face {
+  font-family: "XFont Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./XFontMono-Bold-base.woff2") format("woff2");
+  unicode-range: U+0000-D7FF, U+F900-EFFFF;
+}
+
+@font-face {
+  font-family: "XFont Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./XFontMono-Bold-icons.woff2") format("woff2");
+  unicode-range: U+E000-F8FF, U+F0000-10FFFD;
+}
+
+@font-face {
+  font-family: "XFont Mono";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./XFontMono-Italic-base.woff2") format("woff2");
+  unicode-range: U+0000-D7FF, U+F900-EFFFF;
+}
+
+@font-face {
+  font-family: "XFont Mono";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./XFontMono-Italic-icons.woff2") format("woff2");
+  unicode-range: U+E000-F8FF, U+F0000-10FFFD;
+}
+
+@font-face {
+  font-family: "XFont Mono";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./XFontMono-BoldItalic-base.woff2") format("woff2");
+  unicode-range: U+0000-D7FF, U+F900-EFFFF;
+}
+
+@font-face {
+  font-family: "XFont Mono";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./XFontMono-BoldItalic-icons.woff2") format("woff2");
+  unicode-range: U+E000-F8FF, U+F0000-10FFFD;
+}
+
+@font-face {
+  font-family: "XFont Propo";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./XFontPropo-Regular-base.woff2") format("woff2");
+  unicode-range: U+0000-D7FF, U+F900-EFFFF;
+}
+
+@font-face {
+  font-family: "XFont Propo";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./XFontPropo-Regular-icons.woff2") format("woff2");
+  unicode-range: U+E000-F8FF, U+F0000-10FFFD;
+}
+
+@font-face {
+  font-family: "XFont Propo";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./XFontPropo-Bold-base.woff2") format("woff2");
+  unicode-range: U+0000-D7FF, U+F900-EFFFF;
+}
+
+@font-face {
+  font-family: "XFont Propo";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./XFontPropo-Bold-icons.woff2") format("woff2");
+  unicode-range: U+E000-F8FF, U+F0000-10FFFD;
+}
+
+@font-face {
+  font-family: "XFont Propo";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./XFontPropo-Italic-base.woff2") format("woff2");
+  unicode-range: U+0000-D7FF, U+F900-EFFFF;
+}
+
+@font-face {
+  font-family: "XFont Propo";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./XFontPropo-Italic-icons.woff2") format("woff2");
+  unicode-range: U+E000-F8FF, U+F0000-10FFFD;
+}
+
+@font-face {
+  font-family: "XFont Propo";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./XFontPropo-BoldItalic-base.woff2") format("woff2");
+  unicode-range: U+0000-D7FF, U+F900-EFFFF;
+}
+
+@font-face {
+  font-family: "XFont Propo";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./XFontPropo-BoldItalic-icons.woff2") format("woff2");
+  unicode-range: U+E000-F8FF, U+F0000-10FFFD;
+}
+

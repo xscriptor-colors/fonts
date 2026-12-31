@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XFont — preview</title>
+<link rel="stylesheet" href="web/fonts.css">
+<style>
+  :root { color-scheme: dark; --bg: #0c0c0f; --panel: #15151b; --border: #2a2a35; --fg: #ececf1; --muted: #9a9aab; --accent: #fc618d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 20px 80px; background: var(--bg); color: var(--fg); font-family: system-ui, sans-serif; line-height: 1.5; }
+  main { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 2rem; margin: 0 0 4px; }
+  h2 { margin: 36px 0 12px; font-size: 1.15rem; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; }
+  p.lead { color: var(--muted); margin: 0 0 24px; max-width: 80ch; }
+  code, .mono { font-family: ui-monospace, monospace; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin: 12px 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: baseline; margin: 8px 0; }
+  .tag { color: var(--muted); font-size: .75rem; min-width: 124px; text-transform: uppercase; letter-spacing: .05em; }
+  .sample { font-size: 1.35rem; }
+  .sample-small { font-size: 1rem; }
+  .icons { font-size: 2rem; display: flex; flex-wrap: wrap; gap: 18px 26px; margin-top: 10px; }
+  .icon { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 76px; }
+  .icon small { font-size: .68rem; color: var(--muted); font-family: ui-monospace, monospace; }
+  .micro-row { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: flex-end; margin-top: 10px; }
+  .micro { background: #101016; border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; text-align: center; min-width: 150px; }
+  .micro small { display: block; color: var(--muted); font-size: .68rem; font-family: ui-monospace, monospace; margin-top: 8px; }
+  .micro .big { font-family: "XFont"; font-size: 150px; line-height: 1; }
+  table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+  th, td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; }
+  th { color: var(--muted); font-weight: 500; }
+  .muted { color: var(--muted); font-size: .82rem; }
+  .xl { font-size: 2.2rem; }
+  .wm-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; margin-top: 12px; }
+  .wm { background: #101016; border: 1px solid var(--border); border-radius: 10px; padding: 10px 18px 14px; text-align: center; }
+  .wm .glyph-big { font-family: "XFont", monospace; font-size: 220px; line-height: 1.05; display: block; }
+  .wm small { display: block; color: var(--muted); font-size: .7rem; font-family: ui-monospace, monospace; margin-top: 6px; }
+  .gallery-toolbar { position: sticky; top: 0; z-index: 5; background: rgba(12,12,15,.94); backdrop-filter: blur(8px); padding: 12px 0; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+  .gallery-toolbar input[type="search"], .gallery-toolbar select { background: #101016; color: var(--fg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: .9rem; }
+  .gallery-toolbar input[type="search"] { flex: 1 1 280px; min-width: 220px; }
+  .gallery-toolbar select { flex: 0 1 280px; max-width: 100%; }
+  .gallery-toolbar label { color: var(--muted); font-size: .78rem; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .gallery-toolbar input[type="range"] { accent-color: var(--accent); width: 110px; }
+  .gallery-stats { color: var(--muted); font-size: .8rem; margin: 10px 0 4px; font-family: ui-monospace, monospace; }
+  .glyph-group { margin: 24px 0 10px; content-visibility: auto; contain-intrinsic-size: 600px; }
+  .glyph-group h3 { font-size: 1rem; margin: 0 0 2px; color: var(--fg); display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+  .glyph-group h3 .count { color: var(--accent); font-family: ui-monospace, monospace; font-size: .78rem; font-weight: 500; }
+  .glyph-group .gdesc { color: var(--muted); font-size: .78rem; margin: 0 0 10px; }
+  .glyph-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; }
+  .glyph-cell { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; min-height: 100px; padding: 8px 6px 7px; background: var(--panel); border: 1px solid var(--border); border-radius: 9px; color: var(--fg); cursor: pointer; font: inherit; text-align: center; transition: border-color .12s, background .12s; }
+  .glyph-cell:hover, .glyph-cell:focus-visible { border-color: var(--accent); background: #1b1b24; outline: none; }
+  .glyph-cell .g { font-family: "XFont", monospace; font-size: var(--glyph-size, 30px); line-height: 1.1; min-height: 1.25em; display: flex; align-items: center; justify-content: center; }
+  .glyph-cell .g.micro { font-size: calc(var(--glyph-size, 30px) * 4); }
+  .glyph-cell .n { font-size: .66rem; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: ui-monospace, monospace; }
+  .glyph-cell .h { font-size: .64rem; color: #77778a; font-family: ui-monospace, monospace; }
+  .glyph-cell.micro { border-color: rgba(252,97,141,.45); min-height: 170px; }
+  .glyph-empty { color: var(--muted); padding: 24px 0; }
+  #toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px); background: #22222c; color: var(--fg); border: 1px solid var(--accent); padding: 8px 14px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; font-size: .82rem; z-index: 20; max-width: 90vw; }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<main>
+  <h1>XFont</h1>
+  <p class="lead">Hack 3.003 + Nerd Fonts 3.5.1 (10,617 codepoints) + <strong>x diminuta incrustada en cada glifo</strong> + glifos de marca (X Linux y Kavrion) + 5 micro-x extra. 12 TTF: XFont, XFont Mono y XFont Propo en Regular, Bold, Italic y Bold Italic. Servir esta carpeta con <code>python3 -m http.server</code>. <a href="#galeria" style="color:var(--accent);font-weight:600">Ver galería completa de glifos (12,420) →</a></p>
+
+  <h2>Familias y estilos</h2>
+  <div class="card">
+    <div class="row"><span class="tag">XFont Regular</span><span class="sample" style="font-family:'XFont';font-weight:400">El veloz murciélago hindú comía feliz cardillo y kiwi. 0123456789</span></div>
+    <div class="row"><span class="tag">XFont Bold</span><span class="sample" style="font-family:'XFont';font-weight:700">El veloz murciélago hindú comía feliz cardillo y kiwi. 0123456789</span></div>
+    <div class="row"><span class="tag">XFont Italic</span><span class="sample" style="font-family:'XFont';font-weight:400;font-style:italic">El veloz murciélago hindú comía feliz cardillo y kiwi. 0123456789</span></div>
+    <div class="row"><span class="tag">XFont Bold Italic</span><span class="sample" style="font-family:'XFont';font-weight:700;font-style:italic">El veloz murciélago hindú comía feliz cardillo y kiwi. 0123456789</span></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="tag">XFont Mono Regular</span><span class="sample" style="font-family:'XFont Mono';font-weight:400">const xfont = "Hack 3.003 + Nerd Fonts 3.5.1"; // 0123456789</span></div>
+    <div class="row"><span class="tag">XFont Mono Bold</span><span class="sample" style="font-family:'XFont Mono';font-weight:700">const xfont = "Hack 3.003 + Nerd Fonts 3.5.1"; // 0123456789</span></div>
+    <div class="row"><span class="tag">XFont Mono Italic</span><span class="sample" style="font-family:'XFont Mono';font-weight:400;font-style:italic">const xfont = "Hack 3.003 + Nerd Fonts 3.5.1"; // 0123456789</span></div>
+    <div class="row"><span class="tag">XFont Mono Bold Italic</span><span class="sample" style="font-family:'XFont Mono';font-weight:700;font-style:italic">const xfont = "Hack 3.003 + Nerd Fonts 3.5.1"; // 0123456789</span></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="tag">XFont Propo Regular</span><span class="sample" style="font-family:'XFont Propo';font-weight:400">El veloz murciélago hindú comía feliz cardillo y kiwi. 0123456789</span></div>
+    <div class="row"><span class="tag">XFont Propo Bold</span><span class="sample" style="font-family:'XFont Propo';font-weight:700">El veloz murciélago hindú comía feliz cardillo y kiwi. 0123456789</span></div>
+    <div class="row"><span class="tag">XFont Propo Italic</span><span class="sample" style="font-family:'XFont Propo';font-weight:400;font-style:italic">El veloz murciélago hindú comía feliz cardillo y kiwi. 0123456789</span></div>
+    <div class="row"><span class="tag">XFont Propo Bold Italic</span><span class="sample" style="font-family:'XFont Propo';font-weight:700;font-style:italic">El veloz murciélago hindú comía feliz cardillo y kiwi. 0123456789</span></div>
+  </div>
+
+  <h2>Iconos Nerd Fonts 3.5.1</h2>
+  <div class="card">
+    <div class="icons" style="font-family:'XFont'">
+      <div class="icon"><span>&#xE0B0;</span><small>E0B0 powerline</small></div>
+      <div class="icon"><span>&#xE0B6;</span><small>E0B6 ple</small></div>
+      <div class="icon"><span>&#xF120;</span><small>F120 fa-terminal</small></div>
+      <div class="icon"><span>&#xF02DC;</span><small>F02DC md-home</small></div>
+      <div class="icon"><span>&#xE702;</span><small>E702 dev-git</small></div>
+      <div class="icon"><span>&#xE73C;</span><small>E73C dev-python</small></div>
+      <div class="icon"><span>&#xEA60;</span><small>EA60 cod-add</small></div>
+      <div class="icon"><span>&#xF303;</span><small>F303 linux-arch</small></div>
+      <div class="icon"><span>&#xE30D;</span><small>E30D weather</small></div>
+      <div class="icon"><span>&#xE001;</span><small>E001 pomodoro</small></div>
+      <div class="icon"><span>&#xE5FF;</span><small>E5FF seti folder</small></div>
+      <div class="icon"><span>&#xF1AF0;</span><small>F1AF0 md (max)</small></div>
+    </div>
+  </div>
+
+  <h2>Marca de agua x incrustada en los glifos</h2>
+  <div class="card">
+    <p class="muted">Cada glifo con contorno de la fuente (12,421 en XFont-Regular; todos menos los 21 glifos vacíos como espacios y los 5 micro-x) lleva una <strong>x de 256 unidades</strong> (12.5% del em, trazo 12%) incrustada en la esquina inferior derecha de la celda, en la zona del descender. A tamaño normal es sutil; aquí se ve ampliada (220 px).</p>
+    <div class="wm-row">
+      <div class="wm"><span class="glyph-big">A</span><small>A · U+0041</small></div>
+      <div class="wm"><span class="glyph-big">g</span><small>g · U+0067</small></div>
+      <div class="wm"><span class="glyph-big">&#xF120;</span><small>fa-terminal · U+F120</small></div>
+      <div class="wm"><span class="glyph-big">&#xF02DC;</span><small>md-home · U+F02DC</small></div>
+      <div class="wm"><span class="glyph-big">&#xE0B0;</span><small>powerline · U+E0B0</small></div>
+    </div>
+  </div>
+
+  <h2>Glifos de marca: X Linux y Kavrion (U+F1B05, U+F1B06)</h2>
+  <div class="card">
+    <p class="muted">Dos glifos independientes añadidos a la fuente: <code>xfont-xlinux</code> (U+F1B05), la X estilizada del icono de X Linux, y <code>xfont-kavrion</code> (U+F1B06), el logo de la organización Kavrion (avatar oficial, vectorizado con potrace) con su gato astado, "XK" y el texto KAVRION. Ambos miden 1100 unidades y llevan también la x diminuta incrustada.</p>
+    <div class="wm-row">
+      <div class="wm"><span class="glyph-big">&#xF1B05;</span><small>xfont-xlinux · U+F1B05</small></div>
+      <div class="wm"><span class="glyph-big">&#xF1B06;</span><small>xfont-kavrion · U+F1B06</small></div>
+    </div>
+  </div>
+
+  <h2>Micro-x extra (U+F1B00–U+F1B04)</h2>
+  <div class="card">
+    <p class="muted">Además de la x incrustada en cada glifo y los 2 glifos de marca, la fuente incluye 5 glifos extra de micro-x (1.56%–10.16% del em), con sus propios codepoints. Aquí se muestran a 150 px; en texto normal son casi imperceptibles.</p>
+    <div class="micro-row">
+      <div class="micro"><span class="big">&#xF1B00;</span><small>U+F1B00 nano · 32u</small></div>
+      <div class="micro"><span class="big">&#xF1B01;</span><small>U+F1B01 micro · 52u</small></div>
+      <div class="micro"><span class="big">&#xF1B02;</span><small>U+F1B02 tiny · 84u</small></div>
+      <div class="micro"><span class="big">&#xF1B03;</span><small>U+F1B03 small · 128u</small></div>
+      <div class="micro"><span class="big">&#xF1B04;</span><small>U+F1B04 medium · 208u</small></div>
+    </div>
+    <div class="row" style="margin-top:16px"><span class="tag">En texto 32px</span><span style="font-family:'XFont';font-size:32px">a&#xF1B00;b&#xF1B01;c&#xF1B02;d&#xF1B03;e&#xF1B04;f</span></div>
+  </div>
+
+  <h2 id="galeria">Galería completa de glifos</h2>
+  <div class="card">
+    <p class="muted">Todos los glifos mapeados de <code>XFont-Regular.ttf</code>: 10,617 codepoints de Nerd Fonts 3.5.1 + 2 glifos de marca + 5 micro-x extra + 1,796 caracteres base no-PUA = 12,420. Cada glifo con contorno lleva además la x diminuta incrustada. Se excluyen 2 codepoints de control (U+0000, U+000D). Clic en una celda para copiar el carácter; los micro-x se muestran ampliados (×4) y podés ampliar todo con el deslizador.</p>
+    <div class="gallery-toolbar">
+      <input id="glyph-search" type="search" placeholder="Buscar por nombre o codepoint: fa-terminal, md-home, xfont, F1AF0..." autocomplete="off" aria-label="Buscar glifo">
+      <select id="glyph-group" aria-label="Filtrar por grupo"><option value="">Todos los grupos</option></select>
+      <label>Tamaño <input id="glyph-size" type="range" min="16" max="64" value="30" aria-label="Tamaño de glifo"> <span id="glyph-size-val">30px</span></label>
+    </div>
+    <div class="gallery-stats" id="gallery-stats">Cargando glifos…</div>
+    <div id="glyph-gallery"></div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <h2>Resumen técnico</h2>
+  <div class="card">
+    <table>
+      <tr><th>Familia</th><th>Estilos</th><th>Glifos</th><th>Cobertura NF 3.5.1</th><th>x en glifos</th><th>Uso</th></tr>
+      <tr><td>XFont</td><td>Regular, Bold, Italic, Bold Italic</td><td>12,447–12,529</td><td>10,617/10,617</td><td>12,421–12,503</td><td>Terminal / código con iconos ~1.5 celdas</td></tr>
+      <tr><td>XFont Mono</td><td>Regular, Bold, Italic, Bold Italic</td><td>12,447–12,529</td><td>10,617/10,617</td><td>12,421–12,503</td><td>Terminal monoespaciado estricto (iconos 1 celda)</td></tr>
+      <tr><td>XFont Propo</td><td>Regular, Bold, Italic, Bold Italic</td><td>12,447–12,529</td><td>10,617/10,617</td><td>12,421–12,503</td><td>GUI / proporcional (iconos sin solape)</td></tr>
+    </table>
+    <p class="muted" style="margin:12px 0 0">Glifos extra incluidos en las 12 fuentes: <code>xfont-xlinux</code> U+F1B05 (X Linux), <code>xfont-kavrion</code> U+F1B06 (Kavrion), <code>xfont-x-nano</code> U+F1B00, <code>xfont-x-micro</code> U+F1B01, <code>xfont-x-tiny</code> U+F1B02, <code>xfont-x-small</code> U+F1B03, <code>xfont-x-medium</code> U+F1B04. Marca de agua x: 256 unidades, trazo 12%.</p>
+  </div>
+</main>
+<script src="preview-glyphs.js"></script>
+<script>
+(function () {
+  var data = window.XFONT_PREVIEW;
+  if (!data) return;
+  var searchEl = document.getElementById("glyph-search");
+  var groupEl = document.getElementById("glyph-group");
+  var sizeEl = document.getElementById("glyph-size");
+  var sizeVal = document.getElementById("glyph-size-val");
+  var statsEl = document.getElementById("gallery-stats");
+  var galleryEl = document.getElementById("glyph-gallery");
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  var glyphs = data.glyphs;
+
+  data.groups.forEach(function (group) {
+    var opt = document.createElement("option");
+    opt.value = group.k;
+    opt.textContent = group.l + " (" + group.n.toLocaleString("es") + ")";
+    groupEl.appendChild(opt);
+  });
+
+  function showToast(message) {
+    toastEl.textContent = message;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 1500);
+  }
+
+  function copyChar(entry) {
+    var text = entry.c;
+    function fallback() {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand("copy"); } catch (err) {}
+      area.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(fallback);
+    } else {
+      fallback();
+    }
+    showToast("Copiado U+" + entry.h + " · " + entry.n.split(" / ")[0]);
+  }
+
+  function render() {
+    var rawQuery = searchEl.value.trim();
+    var query = rawQuery.toLowerCase();
+    var queryHex = query.replace(/^u\+/, "");
+    var groupFilter = groupEl.value;
+    var buckets = new Map();
+    var shown = 0;
+
+    for (var i = 0; i < glyphs.length; i++) {
+      var g = glyphs[i];
+      if (groupFilter && g.g !== groupFilter) continue;
+      if (query) {
+        var hay = (g.n + " " + g.h).toLowerCase();
+        var matched = g.c === rawQuery || hay.indexOf(query) !== -1 || (queryHex && g.h.toLowerCase().indexOf(queryHex) !== -1);
+        if (!matched) continue;
+      }
+      var bucket = buckets.get(g.g);
+      if (!bucket) { bucket = []; buckets.set(g.g, bucket); }
+      bucket.push(i);
+      shown++;
+    }
+
+    var frag = document.createDocumentFragment();
+    data.groups.forEach(function (meta) {
+      var list = buckets.get(meta.k);
+      if (!list || !list.length) return;
+      var section = document.createElement("section");
+      section.className = "glyph-group";
+      var title = document.createElement("h3");
+      title.textContent = meta.l + " ";
+      var count = document.createElement("span");
+      count.className = "count";
+      count.textContent = list.length.toLocaleString("es") + " glifos";
+      title.appendChild(count);
+      var desc = document.createElement("p");
+      desc.className = "gdesc";
+      desc.textContent = meta.d;
+      var grid = document.createElement("div");
+      grid.className = "glyph-grid";
+      var cells = document.createDocumentFragment();
+      for (var j = 0; j < list.length; j++) {
+        var idx = list[j];
+        var entry = glyphs[idx];
+        var cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "glyph-cell" + (entry.g === "xfont" ? " micro" : "");
+        cell.dataset.idx = String(idx);
+        cell.title = entry.n + " · U+" + entry.h;
+        var glyph = document.createElement("span");
+        glyph.className = "g" + (entry.g === "xfont" ? " micro" : "");
+        glyph.textContent = entry.c;
+        var name = document.createElement("span");
+        name.className = "n";
+        name.textContent = entry.n.split(" / ")[0];
+        var code = document.createElement("span");
+        code.className = "h";
+        code.textContent = "U+" + entry.h;
+        cell.append(glyph, name, code);
+        cells.appendChild(cell);
+      }
+      grid.appendChild(cells);
+      section.append(title, desc, grid);
+      frag.appendChild(section);
+    });
+
+    if (!shown) {
+      var empty = document.createElement("p");
+      empty.className = "glyph-empty";
+      empty.textContent = "No hay glifos que coincidan con la búsqueda.";
+      frag.appendChild(empty);
+    }
+    galleryEl.replaceChildren(frag);
+    statsEl.textContent = "Mostrando " + shown.toLocaleString("es") + " de " + data.total.toLocaleString("es") + " glifos (" + data.groups.length + " grupos; " + data.total_mapped.toLocaleString("es") + " codepoints mapeados, " + data.excluded_control + " de control excluidos) · fuente " + data.font + " · Nerd Fonts " + data.reference;
+  }
+
+  galleryEl.addEventListener("click", function (event) {
+    var cell = event.target.closest(".glyph-cell");
+    if (!cell) return;
+    var entry = glyphs[Number(cell.dataset.idx)];
+    if (entry) copyChar(entry);
+  });
+
+  var searchTimer = null;
+  searchEl.addEventListener("input", function () {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(render, 140);
+  });
+  groupEl.addEventListener("change", render);
+  sizeEl.addEventListener("input", function () {
+    sizeVal.textContent = sizeEl.value + "px";
+    document.documentElement.style.setProperty("--glyph-size", sizeEl.value + "px");
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

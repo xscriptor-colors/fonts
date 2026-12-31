@@ -1,0 +1,22 @@
+# Entorno local
+/.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+/scripts/__pycache__/
+
+# Herramientas descargadas (se regeneran con scripts/fetch_resources.sh)
+/tools/
+
+# Intermedios y logs de build (se regeneran)
+/build/
+/src/xglyphs.ttf
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
