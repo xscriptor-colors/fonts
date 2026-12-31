@@ -1,6 +1,6 @@
 # Complete glyph catalog — XFont
 
-Generated: 2026-12-31T15:32:27Z from `XFont-Regular.ttf` (Hack 3.003 + Nerd Fonts 3.5.1 + brand + micro-x).
+Generated: 2026-12-31T16:00:03Z from `XFont-Regular.ttf` (Hack 3.003 + Nerd Fonts 3.5.1 + brand + micro-x).
 
 **Total catalogued: 12,420 glyphs** — 10,617 Nerd Fonts + 2 brand + 5 micro-x + 1,796 Hack non-PUA base.
 

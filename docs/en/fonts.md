@@ -51,6 +51,10 @@ Five standalone geometric x glyphs centered in the cell, writable by codepoint:
 | `xfont-x-small` | U+F1B03 | 128 u |
 | `xfont-x-medium` | U+F1B04 | 208 u |
 
+## Splited variant
+
+[XFont-Splited/README.md](../../XFont-Splited/README.md) contains a 12-font variant where the embedded x watermark is applied only to icon glyphs (Nerd Fonts + brand), leaving the Hack base text clean. Families are `XFont Splited`, `XFont Mono Splited` and `XFont Propo Splited` (`XFontSplited-*.ttf`, `XFontMonoSplited-*.ttf`, `XFontPropoSplited-*.ttf`).
+
 ## Glyph catalog
 
 The full catalog contains 12,420 glyphs in 19 groups: 10,617 Nerd Fonts glyphs, 2 brand glyphs, 5 micro-x glyphs and 1,796 non-PUA base glyphs. Two controls (U+0000 and U+000D) are excluded. Machine-readable data is in [../glifos.csv](../glifos.csv) and [../glifos.json](../glifos.json); generated Markdown catalogs are [glyphs.md](glyphs.md) and [glyphs-summary.md](glyphs-summary.md).

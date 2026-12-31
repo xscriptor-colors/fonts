@@ -57,3 +57,7 @@ Son x geométricas centradas en la celda (avance 1233, UPM 2048). `font-patcher 
 Catálogo legible en [glifos.md](glifos.md) y conteos por grupo en [glifos-resumen.md](glifos-resumen.md); datos machine-readable en [../glifos.csv](../glifos.csv) y [../glifos.json](../glifos.json). Versión inglesa: [../en/glyphs.md](../en/glyphs.md) y [../en/glyphs-summary.md](../en/glyphs-summary.md).
 
 La web usa 24 WOFF2 en `web/` y `web/fonts.css`, con 24 caras `@font-face`: subsets base no-PUA (~107–115 KB) y de iconos (~1.01–1.12 MB). [preview.html](../../preview.html) muestra las variantes y una galería de los 12,420 glifos con búsqueda, filtro, tamaño y copia; los datos están en [preview-glyphs.js](../../preview-glyphs.js).
+
+## Variante Splited
+
+[XFont-Splited/README.md](../../XFont-Splited/README.md): 12 fuentes con la x incrustada solo en glifos de icono (Nerd Fonts + brand), sin x en el texto base de Hack.

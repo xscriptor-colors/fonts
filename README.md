@@ -9,6 +9,7 @@ XFont is a typeface family derived from Hack 3.003 with all Nerd Fonts 3.5.1 gly
 - 2 brand glyphs (`xfont-xlinux` U+F1B05, `xfont-kavrion` U+F1B06) and 5 micro-x glyphs (U+F1B00–U+F1B04).
 - 12,447–12,529 glyphs per font; 37,650,092 bytes total across the 12 TTFs.
 - Embedded x watermark: 256 units on a 2048 UPM grid (12.5% em, stroke 12%), bbox `[969, -471, 1225, -215]`, bottom-right of the cell, in every outlined glyph except the 5 micro-x.
+- Variant **XFont-Splited** in `XFont-Splited/`: same 12 fonts with the embedded x only on icon glyphs (base Hack text has no x). See [XFont-Splited/README.md](XFont-Splited/README.md).
 - Glyph catalog: 12,420 glyphs in 19 groups (10,617 Nerd Fonts + 2 brand + 5 micro-x + 1,796 non-PUA base; excludes 2 controls U+0000 and U+000D).
 - Web: 24 WOFF2 subsets in `web/` plus `web/fonts.css`; preview gallery in `preview.html` + `preview-glyphs.js`.
 - Not a variable font: each style is a separate file.
@@ -69,6 +70,7 @@ Clean up with `rm -rf /tmp/xfont-kitty`. See `docs/en/usage.md` for details.
 
 - `docs/en/README.md`: English documentation index.
 - `docs/en/fonts.md`: variants, glyph composition, watermark, brand glyphs, micro-x, catalog and web summary.
+- `docs/en/names.md`: family, style, PostScript and interface names (kitty, CSS, apps, fontconfig, LaTeX).
 - `docs/en/usage.md`: install, web usage, preview and temporary kitty test.
 - `docs/en/scripts.md`: scripts, reproduction flow, options and logs.
 - `docs/en/outputs.md`: generated outputs inventory.
@@ -76,6 +78,7 @@ Clean up with `rm -rf /tmp/xfont-kitty`. See `docs/en/usage.md` for details.
 - `docs/en/licensing.md`: license summary; full map in `LICENSES/README.md`.
 - `ROADMAP.md`, `CREDITS.md`, `MANIFEST.md`, `src/brand/README.md`: roadmap, credits, manifest and brand provenance.
 - `docs/es/README.md`: Spanish documentation.
+- `docs/es/nombres.md`: nombres de familia, estilo, PostScript e interfaces (kitty, CSS, apps, fontconfig, LaTeX).
 
 ## License
 

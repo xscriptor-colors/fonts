@@ -1,6 +1,6 @@
 # Resumen de glifos — XFont
 
-Generado: 2026-12-31T15:32:27Z
+Generado: 2026-12-31T16:00:03Z
 
 - Fuente analizada: `XFont-Regular.ttf` (Regular)
 - Codepoints mapeados en el cmap: 12,422

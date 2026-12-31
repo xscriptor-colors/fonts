@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REF_PATH = ROOT / "refs" / "NerdFonts-glyphnames-3.5.1.json"
 SPEC_PATH = ROOT / "src" / "symbols.json"
 WATERMARK_PATH = ROOT / "src" / "watermark.json"
+WATERMARK_SPLITED_PATH = ROOT / "src" / "watermark-splited.json"
 HACK_DIR = ROOT / "tools" / "Hack-v3.003" / "ttf"
 PUA_RANGES = ((0xE000, 0xF8FF), (0xF0000, 0xFFFFD), (0x100000, 0x10FFFD))
 FORBIDDEN = ("bitstream", "vera")
@@ -72,7 +73,7 @@ def load_spec():
         return json.load(fh)
 
 
-def check_font(path, family, style, style_ps, base_path, ref_codes, spec, base_cmaps, watermark_config, micro_codepoints):
+def check_font(path, family, style, style_ps, base_path, ref_codes, spec, base_cmaps, watermark_config, micro_codepoints, icon_codepoints=None):
     errors = []
     if not path.is_file():
         return {"errors": [f"falta el archivo {path.name}"]}, None
@@ -155,12 +156,18 @@ def check_font(path, family, style, style_ps, base_path, ref_codes, spec, base_c
 
     glyf = font["glyf"]
     micro_names = {cmap[cp] for cp in micro_codepoints if cp in cmap}
+    reverse_codes = {}
+    for cp, glyph_name in cmap.items():
+        reverse_codes.setdefault(glyph_name, set()).add(cp)
+    scope = watermark_config.get("scope", "all")
     default_advance = int(watermark_config.get("default_advance") or 1233)
     descent = font["hhea"].descent
     watermarked = 0
     skipped_empty = 0
     skipped_micro = 0
+    skipped_non_icon = 0
     watermark_mismatch = []
+    watermark_unexpected = []
     for glyph_name in font.getGlyphOrder():
         glyph = glyf[glyph_name]
         if glyph.numberOfContours <= 0:
@@ -169,16 +176,26 @@ def check_font(path, family, style, style_ps, base_path, ref_codes, spec, base_c
         if glyph_name in micro_names:
             skipped_micro += 1
             continue
+        glyph_codes = reverse_codes.get(glyph_name, set())
+        is_icon = scope != "icons" or (icon_codepoints is not None and bool(glyph_codes & icon_codepoints))
         advance = font["hmtx"].metrics.get(glyph_name, (default_advance, 0))[0]
         contours = watermark_contours(watermark_config, advance, descent, default_advance)
         expected = [point for contour in contours for point in contour]
         actual = list(glyph.coordinates)[-len(expected):]
-        if actual != expected:
-            watermark_mismatch.append(glyph_name)
+        if is_icon:
+            if actual != expected:
+                watermark_mismatch.append(glyph_name)
+            else:
+                watermarked += 1
         else:
-            watermarked += 1
+            if actual == expected:
+                watermark_unexpected.append(glyph_name)
+            else:
+                skipped_non_icon += 1
     if watermark_mismatch:
         errors.append(f"watermark x ausente o incorrecta en {len(watermark_mismatch)} glifos (muestra: {watermark_mismatch[:6]})")
+    if watermark_unexpected:
+        errors.append(f"watermark x inesperada en {len(watermark_unexpected)} glifos de texto (muestra: {watermark_unexpected[:6]})")
     sample_contours = watermark_contours(watermark_config, default_advance, descent, default_advance)
     sample_points = [point for contour in sample_contours for point in contour]
     watermark_info = {
@@ -186,17 +203,20 @@ def check_font(path, family, style, style_ps, base_path, ref_codes, spec, base_c
         "stroke": watermark_config["stroke"],
         "right_margin": watermark_config["right_margin"],
         "bottom_margin": watermark_config["bottom_margin"],
+        "scope": scope,
         "eligible": watermarked + len(watermark_mismatch),
         "watermarked": watermarked,
         "skipped_empty": skipped_empty,
         "skipped_micro": skipped_micro,
+        "skipped_non_icon": skipped_non_icon,
+        "unexpected": len(watermark_unexpected),
         "bbox": [
             min(point[0] for point in sample_points),
             min(point[1] for point in sample_points),
             max(point[0] for point in sample_points),
             max(point[1] for point in sample_points),
         ],
-        "ok": not watermark_mismatch,
+        "ok": not watermark_mismatch and not watermark_unexpected,
     }
 
     info = {
@@ -234,12 +254,24 @@ def main():
     parser = argparse.ArgumentParser(description="Verifica las 12 fuentes XFont y genera manifiesto")
     parser.add_argument("--write-manifest", action="store_true")
     parser.add_argument("--quiet", action="store_true")
+    parser.add_argument("--splited", action="store_true", help="verifica la variante XFont-Splited (x solo en glifos de icono)")
     args = parser.parse_args()
 
     ref_meta, ref_codes = load_reference()
     spec = load_spec()
-    watermark_config = load_watermark_config(WATERMARK_PATH)
+    target_dir = ROOT / "XFont-Splited" if args.splited else ROOT
+    variants = [
+        {"key": variant["key"] + ("Splited" if args.splited else ""), "family": variant["family"] + (" Splited" if args.splited else ""), "mode": variant["mode"]}
+        for variant in VARIANTS
+    ]
+    watermark_config = load_watermark_config(WATERMARK_SPLITED_PATH if args.splited else WATERMARK_PATH)
     micro_codepoints = load_micro_codepoints(SPEC_PATH)
+    icon_codepoints = None
+    if watermark_config.get("scope") == "icons":
+        icon_codepoints = set(ref_codes)
+        for item in spec["glyphs"]:
+            if not (item.get("skip_watermark") or item.get("kind") == "micro"):
+                icon_codepoints.add(int(str(item["codepoint"]).lower().replace("u+", ""), 16))
     base_cmaps = {}
     for style in STYLES:
         base_path = HACK_DIR / style["base"]
@@ -252,11 +284,11 @@ def main():
 
     results = []
     failures = []
-    for variant in VARIANTS:
+    for variant in variants:
         for style in STYLES:
             filename = f"{variant['key']}-{style['ps']}.ttf"
             info, _ = check_font(
-                ROOT / filename,
+                target_dir / filename,
                 variant["family"],
                 style["style"],
                 style["ps"],
@@ -266,6 +298,7 @@ def main():
                 base_cmaps,
                 watermark_config,
                 micro_codepoints,
+                icon_codepoints,
             )
             info["mode"] = variant["mode"]
             results.append(info)
@@ -278,14 +311,16 @@ def main():
             micro_count = len(info.get("micro_x", []))
             brand_count = len(info.get("brand_glyphs", []))
             watermark = info.get("watermark", {})
-            print(f"[{status}] {info['file']}: {info.get('bytes', 0):,} bytes | {info.get('glyphs', 0):,} glifos | cmap {info.get('cmap', 0):,} | NF {info.get('nf_covered', 0):,}/{info.get('nf_reference_total', 0):,} | base {info.get('base_covered', 0):,}/{info.get('base_codepoints', 0):,} | micro-x {micro_count}/5 | brand {brand_count}/2 | x en glifos {watermark.get('watermarked', 0):,}/{watermark.get('eligible', 0):,}")
+            x_label = "x en iconos" if watermark.get("scope") == "icons" else "x en glifos"
+            extra = f" | sin x (texto): {watermark.get('skipped_non_icon', 0):,}" if watermark.get("scope") == "icons" else ""
+            print(f"[{status}] {info['file']}: {info.get('bytes', 0):,} bytes | {info.get('glyphs', 0):,} glifos | cmap {info.get('cmap', 0):,} | NF {info.get('nf_covered', 0):,}/{info.get('nf_reference_total', 0):,} | base {info.get('base_covered', 0):,}/{info.get('base_codepoints', 0):,} | micro-x {micro_count}/5 | brand {brand_count}/2 | {x_label} {watermark.get('watermarked', 0):,}/{watermark.get('eligible', 0):,}{extra}")
 
     total_bytes = sum(info.get("bytes", 0) for info in results)
     if args.write_manifest:
         generated = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         manifest = {
             "generated_at": generated,
-            "project": "XFont",
+            "project": "XFont Splited" if args.splited else "XFont",
             "upstream": {
                 "base_font": "Hack 3.003 (source-foundry/Hack)",
                 "glyph_source": "Nerd Fonts 3.5.1 (ryanoasis/nerd-fonts)",
@@ -295,14 +330,19 @@ def main():
             },
             "reference": {"file": "refs/NerdFonts-glyphnames-3.5.1.json", "unique_codepoints": len(ref_codes)},
             "micro_x_spec": {"file": "src/symbols.json", "glyphs": spec["glyphs"]},
-            "watermark_spec": {"file": "src/watermark.json", "config": watermark_config},
+            "watermark_spec": {"file": "src/watermark-splited.json" if args.splited else "src/watermark.json", "config": watermark_config},
             "totals": {"fonts": len(results), "bytes": total_bytes, "failures": len(failures)},
             "fonts": results,
         }
-        with open(ROOT / "manifest.json", "w", encoding="utf-8") as fh:
+        target_dir.mkdir(parents=True, exist_ok=True)
+        with open(target_dir / "manifest.json", "w", encoding="utf-8") as fh:
             json.dump(manifest, fh, indent=2, ensure_ascii=False)
+        if watermark_config.get("scope") == "icons":
+            watermark_bullet = f"- Marca de agua x solo en glifos de icono (Nerd Fonts + brand), sin x en texto/base Hack: {watermark_config['size']:.0f} unidades ({watermark_config['size'] / 2048 * 100:.3f}% del em), trazo {watermark_config['stroke']:.0f}%, esquina inferior derecha de la celda"
+        else:
+            watermark_bullet = f"- Marca de agua x incrustada en cada glifo no vacío (salvo los 5 micro-x): {watermark_config['size']:.0f} unidades ({watermark_config['size'] / 2048 * 100:.3f}% del em), trazo {watermark_config['stroke']:.0f}%, esquina inferior derecha de la celda"
         lines = [
-            "# MANIFEST — XFont",
+            "# MANIFEST — XFont Splited" if args.splited else "# MANIFEST — XFont",
             "",
             f"Generado: {generated}",
             "",
@@ -311,7 +351,7 @@ def main():
             f"- Cobertura Nerd Fonts: {len(ref_codes):,} codepoints únicos",
             "- Micro-x extra: U+F1B00–U+F1B04 (32, 52, 84, 128 y 208 unidades sobre UPM 2048)",
             "- Glifos de marca: U+F1B05 `xfont-xlinux` (X estilizada de X Linux) y U+F1B06 `xfont-kavrion` (logo de Kavrion)",
-            f"- Marca de agua x incrustada en cada glifo no vacío (salvo los 5 micro-x): {watermark_config['size']:.0f} unidades ({watermark_config['size'] / 2048 * 100:.3f}% del em), trazo {watermark_config['stroke']:.0f}%, esquina inferior derecha de la celda",
+            watermark_bullet,
             f"- Total: {len(results)} fuentes, {total_bytes:,} bytes",
             "",
             "| Archivo | Familia | Estilo | Bytes | Glifos | cmap | PUA | NF 3.5.1 | Base Hack | Micro-x | Brand | x incrustada | SHA-256 |",
@@ -324,7 +364,7 @@ def main():
                 f"| `{info['file']}` | {info.get('family', '')} | {info.get('style', '')} | {info.get('bytes', 0):,} | {info.get('glyphs', 0):,} | {info.get('cmap', 0):,} | {info.get('pua', 0):,} | {info.get('nf_covered', 0):,}/{info.get('nf_reference_total', 0):,} | {info.get('base_covered', 0):,}/{info.get('base_codepoints', 0):,} | {len(info.get('micro_x', []))}/5 | {len(info.get('brand_glyphs', []))}/2 | {watermark.get('watermarked', 0):,}/{watermark.get('eligible', 0):,} | `{sha[:16]}…` |"
             )
         lines.extend(["", "SHA-256 completos en `manifest.json`.", ""])
-        with open(ROOT / "MANIFEST.md", "w", encoding="utf-8") as fh:
+        with open(target_dir / "MANIFEST.md", "w", encoding="utf-8") as fh:
             fh.write("\n".join(lines))
 
     if failures:

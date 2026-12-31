@@ -1,6 +1,6 @@
 # Script outputs — XFont
 
-Generated: 2026-12-31T15:32:27Z
+Generated: 2026-12-31T16:00:03Z
 
 Paths are relative to the repository root (`fonts/`); this folder is `fonts/docs/en/`. Current and historical logs live in `build/logs/`.
 
@@ -56,7 +56,7 @@ Web total: 13,896,108 bytes. `web/fonts.css`: 5,134 bytes, 24 `@font-face` rules
 
 | File | Bytes |
 |---|---:|
-| `README.md` | 3,975 |
+| `README.md` | 4,383 |
 | `ROADMAP.md` | 12,236 |
 | `CREDITS.md` | 7,061 |
 | `MANIFEST.md` | 2,878 |
@@ -74,25 +74,32 @@ Web total: 13,896,108 bytes. `web/fonts.css`: 5,134 bytes, 24 `@font-face` rules
 | `preview.html` | 20,787 |
 | `preview-glyphs.js` | 807,003 |
 | `web/fonts.css` | 5,134 |
-| `docs/README.md` | 1,608 |
-| `docs/en/README.md` | 1,864 |
-| `docs/en/fonts.md` | 3,427 |
-| `docs/en/usage.md` | 2,810 |
-| `docs/en/scripts.md` | 6,429 |
+| `docs/README.md` | 1,785 |
+| `docs/en/README.md` | 2,011 |
+| `docs/en/fonts.md` | 3,804 |
+| `docs/en/names.md` | 3,840 |
+| `docs/en/usage.md` | 2,988 |
+| `docs/en/scripts.md` | 6,868 |
 | `docs/en/licensing.md` | 2,208 |
 | `docs/en/glyphs.md` | 707,752 |
 | `docs/en/glyphs-summary.md` | 2,851 |
-| `docs/en/outputs.md` | 14,855 |
-| `docs/es/README.md` | 4,352 |
-| `docs/es/fuentes.md` | 3,921 |
-| `docs/es/uso.md` | 3,055 |
-| `docs/es/scripts.md` | 5,862 |
+| `docs/en/outputs.md` | 15,876 |
+| `docs/es/README.md` | 4,502 |
+| `docs/es/fuentes.md` | 4,110 |
+| `docs/es/nombres.md` | 3,941 |
+| `docs/es/uso.md` | 3,196 |
+| `docs/es/scripts.md` | 6,329 |
 | `docs/es/licencias.md` | 2,720 |
 | `docs/es/glifos.md` | 707,874 |
 | `docs/es/glifos-resumen.md` | 2,956 |
-| `docs/es/salidas.md` | 15,021 |
+| `docs/es/salidas.md` | 16,072 |
 | `docs/glifos.csv` | 866,388 |
 | `docs/glifos.json` | 2,358,571 |
+| `XFont-Splited/README.md` | 2,954 |
+| `XFont-Splited/MANIFEST.md` | 3,080 |
+| `XFont-Splited/manifest.json` | 67,862 |
+| `scripts/build_splited.sh` | 3,952 |
+| `src/watermark-splited.json` | 273 |
 
 ## Verification (`verify_family.py --write-manifest`)
 
@@ -288,7 +295,7 @@ Excluded controls: 2 (U+0000, U+000D)
 
 ## Log inventory (`build/logs/`)
 
-Total logs: 36.
+Total logs: 49.
 
 | Log | Bytes |
 |---|---:|
@@ -322,9 +329,22 @@ Total logs: 36.
 | `build/logs/build_all_watermark128.log` | 1,057 |
 | `build/logs/build_all_watermark256.log` | 1,057 |
 | `build/logs/build_preview.log` | 784 |
+| `build/logs/build_splited_all.log` | 1,214 |
 | `build/logs/fetch_resources.log` | 330 |
 | `build/logs/inspect_XFont-Regular.log` | 1,480 |
-| `build/logs/symbols.log` | 553 |
+| `build/logs/splited-XFontMonoSplited-Bold.log` | 12,051 |
+| `build/logs/splited-XFontMonoSplited-BoldItalic.log` | 12,121 |
+| `build/logs/splited-XFontMonoSplited-Italic.log` | 12,073 |
+| `build/logs/splited-XFontMonoSplited-Regular.log` | 12,076 |
+| `build/logs/splited-XFontPropoSplited-Bold.log` | 12,063 |
+| `build/logs/splited-XFontPropoSplited-BoldItalic.log` | 12,133 |
+| `build/logs/splited-XFontPropoSplited-Italic.log` | 12,085 |
+| `build/logs/splited-XFontPropoSplited-Regular.log` | 12,088 |
+| `build/logs/splited-XFontSplited-Bold.log` | 12,003 |
+| `build/logs/splited-XFontSplited-BoldItalic.log` | 12,073 |
+| `build/logs/splited-XFontSplited-Italic.log` | 12,025 |
+| `build/logs/splited-XFontSplited-Regular.log` | 12,028 |
+| `build/logs/symbols.log` | 548 |
 | `build/logs/web_all_brand.log` | 345 |
 | `build/logs/web_all_watermark.log` | 345 |
 | `build/logs/web_all_watermark256.log` | 345 |

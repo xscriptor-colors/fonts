@@ -2,6 +2,8 @@
 
 El repo es `github.com/xscriptor-colors/fonts`; al clonarlo queda la carpeta `fonts/`. Los comandos parten del directorio padre del repo; si ya estás en `fonts/`, omití `cd fonts`.
 
+Los nombres exactos de familia, estilo, PostScript y por interfaz (kitty, CSS, apps, fontconfig, LaTeX) están en [nombres.md](nombres.md).
+
 ## Instalación local
 
 Los 12 TTF están en la raíz del repo. En Linux:

@@ -1,0 +1,11 @@
+{
+  "size": 256,
+  "stroke": 12,
+  "right_margin": 8,
+  "bottom_margin": 12,
+  "default_advance": 1233,
+  "skip_empty": true,
+  "skip_micro": true,
+  "scope": "icons",
+  "description": "x incrustada solo en glifos de icono (Nerd Fonts + brand); sin x en texto/base Hack"
+}

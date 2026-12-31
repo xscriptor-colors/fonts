@@ -26,9 +26,10 @@ python3 -m venv .venv
 | `scripts/rename_font.py` | Normalizes family/style/full/PostScript/typographic names. Options `--family`, `--style`, `--full-name`, `--ps-name`; blocks reserved names `Bitstream` and `Vera`. |
 | `scripts/inspect_font.py` | Reports font inventory, metrics and codepoint coverage. Options `--json`, `--reference`, `--no-default-reference`. |
 | `scripts/subset_font.py` | Creates WOFF2/WOFF/TTF subsets. Options `--only-unicodes`, `--add-unicodes`, `--full`, `--flavor`, `--layout-features`, `--no-drop-pfed`. |
-| `scripts/verify_family.py` | Verifies names, licenses, Nerd Fonts/Hack coverage, micro-x, brand and watermark across the 12 TTFs. Options `--quiet`, `--write-manifest`; exits 1 on failure. |
+| `scripts/verify_family.py` | Verifies names, licenses, Nerd Fonts/Hack coverage, micro-x, brand and watermark across the 12 TTFs. Options `--quiet`, `--write-manifest`, `--splited` (variant in `XFont-Splited/`); exits 1 on failure. |
 | `scripts/web_subsets.sh` | Generates `web/*-base.woff2`, `web/*-icons.woff2` and `web/fonts.css`. Env `JOBS`, `PYTHON`. |
 | `scripts/build_preview.py` | Generates `preview-glyphs.js` with the 12,420-glyph catalog for `preview.html`. No arguments. |
+| `scripts/build_splited.sh [pattern]` | Builds the 12 TTF variant in `XFont-Splited/` (x watermark only on icon glyphs; families `* Splited`). Env `JOBS`, `PYTHON`, `FONTFORGE_APPIMAGE`. |
 | `scripts/build_docs.py` | Generates bilingual glyph catalogs (`docs/en/`, `docs/es/`), data (`docs/glifos.csv`, `docs/glifos.json`) and outputs inventories (`docs/en/outputs.md`, `docs/es/salidas.md`). No arguments. |
 
 ## Full reproduction
@@ -44,7 +45,7 @@ JOBS=6 scripts/web_subsets.sh
 .venv/bin/python scripts/build_docs.py
 ```
 
-`build_fonts.sh` also calls `fetch_resources.sh` at the start. To build a single variant, pass a pattern such as `JOBS=2 scripts/build_fonts.sh XFontMono-Bold`. The build runs in parallel with `JOBS` (about 3 min 38 s for all 12 with `JOBS=6` on 24 threads; web subsets about 54 s; verification about 10 s).
+`build_fonts.sh` also calls `fetch_resources.sh` at the start. For the Splited variant run `JOBS=6 scripts/build_splited.sh` and `.venv/bin/python scripts/verify_family.py --splited --write-manifest`; see [../../XFont-Splited/README.md](../../XFont-Splited/README.md). To build a single variant, pass a pattern such as `JOBS=2 scripts/build_fonts.sh XFontMono-Bold`. The build runs in parallel with `JOBS` (about 3 min 38 s for all 12 with `JOBS=6` on 24 threads; web subsets about 54 s; verification about 10 s).
 
 ## Notes on key scripts
 

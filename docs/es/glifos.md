@@ -1,6 +1,6 @@
 # Catálogo completo de glifos — XFont
 
-Generado: 2026-12-31T15:32:27Z a partir de `XFont-Regular.ttf` (Hack 3.003 + Nerd Fonts 3.5.1 + brand + micro-x).
+Generado: 2026-12-31T16:00:03Z a partir de `XFont-Regular.ttf` (Hack 3.003 + Nerd Fonts 3.5.1 + brand + micro-x).
 
 **Total catalogado: 12,420 glifos** — 10,617 Nerd Fonts + 2 brand + 5 micro-x + 1,796 base Hack no-PUA.
 

@@ -7,6 +7,7 @@ Operational documentation for XFont: fonts, usage, scripts, outputs, glyph catal
 | File | Contents |
 |---|---|
 | [fonts.md](fonts.md) | Variant/style matrix, glyph composition, embedded x watermark, brand glyphs, micro-x, glyph catalog and web summary |
+| [names.md](names.md) | Family, style, PostScript and interface names for XFont and XFont Splited (kitty, CSS, desktop apps, fontconfig, LaTeX) |
 | [usage.md](usage.md) | Local install, web usage, preview, temporary kitty test and license notes |
 | [scripts.md](scripts.md) | Script reference, full reproduction flow, key options, logs and outputs |
 | [outputs.md](outputs.md) | Generated inventory of artifacts, verification, web subsets and logs |

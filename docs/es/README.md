@@ -70,6 +70,7 @@ Al cerrar, limpiar con `rm -rf /tmp/xfont-kitty`. Más detalle en [uso.md](uso.m
 | Documento | Contenido |
 |---|---|
 | [fuentes.md](fuentes.md) | Familias, estilos, composición, x incrustada, marca, micro-x, catálogo y web |
+| [nombres.md](nombres.md) | Nombres de familia, estilo, PostScript y por interfaz para XFont y XFont Splited (kitty, CSS, apps, fontconfig, LaTeX) |
 | [uso.md](uso.md) | Instalación local, uso web, preview, kitty temporal, licencias de uso |
 | [scripts.md](scripts.md) | Scripts, reproducción, opciones clave, logs y salidas |
 | [salidas.md](salidas.md) | Salidas reales e inventario de artefactos |

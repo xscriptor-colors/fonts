@@ -503,6 +503,7 @@ ARTIFACT_PATHS = [
     "docs/README.md",
     "docs/en/README.md",
     "docs/en/fonts.md",
+    "docs/en/names.md",
     "docs/en/usage.md",
     "docs/en/scripts.md",
     "docs/en/licensing.md",
@@ -511,6 +512,7 @@ ARTIFACT_PATHS = [
     "docs/en/outputs.md",
     "docs/es/README.md",
     "docs/es/fuentes.md",
+    "docs/es/nombres.md",
     "docs/es/uso.md",
     "docs/es/scripts.md",
     "docs/es/licencias.md",
@@ -519,6 +521,11 @@ ARTIFACT_PATHS = [
     "docs/es/salidas.md",
     "docs/glifos.csv",
     "docs/glifos.json",
+    "XFont-Splited/README.md",
+    "XFont-Splited/MANIFEST.md",
+    "XFont-Splited/manifest.json",
+    "scripts/build_splited.sh",
+    "src/watermark-splited.json",
 ]
 
 

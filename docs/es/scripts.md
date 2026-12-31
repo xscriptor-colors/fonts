@@ -18,9 +18,10 @@ python3 -m venv .venv
 |---|---|
 | `scripts/fetch_resources.sh` | Descarga y verifica por SHA-256 Hack 3.003, FontPatcher 3.5.1, FontForge AppImage 20251009 y `glyphnames.json`; deja `tools/`, `refs/` y `LICENSES/icons/`. Log: `build/logs/fetch_resources.log`. |
 | `scripts/build_fonts.sh [patrón]` | Parchea (`--complete`, `--custom`, `--mono` o `--variable-width-glyphs`), renombra y aplica micro-x, marca y x incrustada. Salida: 12 TTF, `src/xglyphs.ttf`, `build/raw/`, logs. |
-| `scripts/verify_family.py` | Verifica nombres, licencias, cobertura Nerd Fonts, base Hack, micro-x, marca y x incrustada. Con `--write-manifest` escribe `manifest.json` y `MANIFEST.md`; devuelve 1 si algo falla. |
+| `scripts/verify_family.py` | Verifica nombres, licencias, cobertura Nerd Fonts, base Hack, micro-x, marca y x incrustada. Con `--write-manifest` escribe `manifest.json` y `MANIFEST.md`; con `--splited` verifica la variante de `XFont-Splited/`; devuelve 1 si algo falla. |
 | `scripts/web_subsets.sh` | Genera `web/*-base.woff2`, `web/*-icons.woff2` y `web/fonts.css` (24 caras). |
 | `scripts/build_preview.py` | Genera `preview-glyphs.js` con los 12,420 glifos y 19 grupos. |
+| `scripts/build_splited.sh [patrón]` | Construye la variante de 12 TTF en `XFont-Splited/` (x incrustada solo en glifos de icono; familias `* Splited`). Variables `JOBS`, `PYTHON`, `FONTFORGE_APPIMAGE`. |
 | `scripts/build_docs.py` | Genera los catálogos bilingües (`docs/es/`, `docs/en/`), los datos (`docs/glifos.csv`, `docs/glifos.json`) y los inventarios de salidas (`docs/es/salidas.md`, `docs/en/outputs.md`). |
 | `scripts/make_symbol_font.py` | Genera la fuente de símbolos TTF (`src/xglyphs.ttf`) desde `src/symbols.json` o desde flags de un glifo; admite `size` exacto y curvas Bézier. |
 | `scripts/apply_micro_x.py` | Fija tamaño y posición exactos de los 7 glifos custom (5 micro-x + 2 marca) en cada TTF parcheado. |
@@ -43,7 +44,7 @@ JOBS=6 scripts/web_subsets.sh
 .venv/bin/python scripts/build_docs.py
 ```
 
-`build_fonts.sh` llama a `fetch_resources.sh` al inicio; el paso explícito deja el log de la descarga. Un checksum que no coincide aborta la descarga. Tiempos medidos en 24 hilos: build ~3 min 38 s con `JOBS=6`; subsets web ~54 s; verificación ~10 s. El repo ya trae los TTF, `web/`, `preview-glyphs.js` y el catálogo; la reproducción solo hace falta para reconstruir.
+Para la variante Splited: `JOBS=6 scripts/build_splited.sh` y `.venv/bin/python scripts/verify_family.py --splited --write-manifest`; ver [../../XFont-Splited/README.md](../../XFont-Splited/README.md). `build_fonts.sh` llama a `fetch_resources.sh` al inicio; el paso explícito deja el log de la descarga. Un checksum que no coincide aborta la descarga. Tiempos medidos en 24 hilos: build ~3 min 38 s con `JOBS=6`; subsets web ~54 s; verificación ~10 s. El repo ya trae los TTF, `web/`, `preview-glyphs.js` y el catálogo; la reproducción solo hace falta para reconstruir.
 
 ## Opciones clave
 

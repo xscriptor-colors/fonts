@@ -14,7 +14,7 @@ fc-cache -f
 fc-list | grep -i XFont
 ```
 
-The families exposed to applications are `XFont`, `XFont Mono` and `XFont Propo`, each with Regular, Bold, Italic and Bold Italic styles.
+The families exposed to applications are `XFont`, `XFont Mono` and `XFont Propo` (plus `XFont Splited`, `XFont Mono Splited` and `XFont Propo Splited` from `XFont-Splited/`), each with Regular, Bold, Italic and Bold Italic styles. Exact family, style, PostScript and per-interface names are in [names.md](names.md).
 
 ## Web usage
 
