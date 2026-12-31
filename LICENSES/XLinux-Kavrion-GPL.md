@@ -15,7 +15,7 @@ Como propietario del copyright de X Linux, Kavrion y de los logos, **X autoriza 
 - Los proyectos upstream **X Linux** y **Kavrion Kernel**, su código fuente y sus assets originales **siguen siendo GPL-3.0-or-later**; esta autorización solo cubre los dos glifos derivados incorporados a XFont.
 - El texto completo de GPL-3.0-or-later está en `GPL-3.0-or-later.txt`.
 - Las marcas y logos pertenecen a sus proyectos (X / Xscriptor). Si alguien quiere reutilizar los assets `src/brand/` por separado, aplica la GPL-3.0-or-later de esos proyectos.
-- Si en el futuro se prefiere una variante de XFont sin glifos de marca o con ellos bajo GPL aparte, alcanza con quitar las entradas `xfont-xlinux` y `xfont-kavrion` de `../src/symbols.json` y reconstruir (ver `../docs/scripts.md`).
+- Si en el futuro se prefiere una variante de XFont sin glifos de marca o con ellos bajo GPL aparte, alcanza con quitar las entradas `xfont-xlinux` y `xfont-kavrion` de `../src/symbols.json` y reconstruir (ver `../docs/es/scripts.md` o `../docs/en/scripts.md`).
 
 ## Por qué esta vía
 

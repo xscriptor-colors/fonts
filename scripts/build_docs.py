@@ -180,11 +180,40 @@ def load_data():
     }
 
 
-def write_catalog(data, generated):
+GROUP_EN = {
+    "xfont-brand": ("XFont brand (X Linux / Kavrion)", "Original brand glyphs: X Linux and Kavrion"),
+    "xfont": ("XFont micro-x extra", "Five extra micro-x glyphs with their own codepoint"),
+    "md": ("Material Design Icons", "Nerd Fonts md-* set"),
+    "fa": ("Font Awesome", "Nerd Fonts fa-* set"),
+    "dev": ("Devicons", "Nerd Fonts dev-* set"),
+    "cod": ("Codicons", "Nerd Fonts cod-* set"),
+    "oct": ("Octicons", "Nerd Fonts oct-* set"),
+    "weather": ("Weather Icons", "Nerd Fonts weather-* set"),
+    "fae": ("Font Awesome Extension", "Nerd Fonts fae-* set"),
+    "seti": ("Seti-UI + original", "Nerd Fonts seti-* set"),
+    "linux": ("Font Logos", "Nerd Fonts linux-* set (upstream 'unlicensed')"),
+    "custom": ("Seti / Custom", "Nerd Fonts custom-* set"),
+    "ple": ("Powerline Extra", "Nerd Fonts ple-* set"),
+    "pl": ("Powerline Symbols", "Nerd Fonts pl-* set"),
+    "extra": ("Progress Indicators", "Nerd Fonts extra-* set"),
+    "pom": ("Pomicons", "Nerd Fonts pom-* set"),
+    "iec": ("IEC Power Symbols", "Nerd Fonts iec-* set"),
+    "indent": ("Indent Guides", "Nerd Fonts indent-* set"),
+    "base": ("Base Hack (text and non-PUA symbols)", "Hack 3.003 base characters; non-rendering controls excluded"),
+}
+
+
+def group_text(group, lang):
+    if lang == "en":
+        label, note = GROUP_EN.get(group["key"], (group["label"], group["note"]))
+    else:
+        label, note = group["label"], group["note"]
+    return label, note
+
+
+def catalog_totals(data):
     entries = data["entries"]
-    groups = data["groups"]
-    watermark = data["watermark"]
-    totals = {
+    return {
         "mapped": data["mapped"],
         "catalogued": len(entries),
         "excluded_control": len(data["excluded"]),
@@ -192,14 +221,17 @@ def write_catalog(data, generated):
         "by_kind": dict(data["kinds"]),
         "nerd_fonts_reference": data["meta"].get("version"),
     }
-    DOCS.mkdir(parents=True, exist_ok=True)
 
+
+def write_data_files(data, generated, totals):
+    entries = data["entries"]
+    groups = data["groups"]
     json_payload = {
         "generated": generated,
         "font": FONT_PATH.name,
         "reference": data["meta"],
         "totals": totals,
-        "watermark": watermark,
+        "watermark": data["watermark"],
         "groups": [{"key": group["key"], "label": group["label"], "count": group["count"], "range": [f"U+{group['min']:04X}", f"U+{group['max']:04X}"]} for group in groups],
         "glyphs": [
             {
@@ -217,7 +249,6 @@ def write_catalog(data, generated):
         ],
     }
     (DOCS / "glifos.json").write_text(json.dumps(json_payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-
     with open(DOCS / "glifos.csv", "w", encoding="utf-8", newline="") as fh:
         writer = csv.writer(fh)
         writer.writerow(["codepoint", "hex", "char", "name", "aliases", "group", "group_label", "kind", "size_units"])
@@ -234,7 +265,12 @@ def write_catalog(data, generated):
                 entry["size"] if entry["size"] is not None else "",
             ])
 
-    summary_lines = [
+
+def write_catalog_es(data, generated, totals):
+    entries = data["entries"]
+    groups = data["groups"]
+    watermark = data["watermark"]
+    lines = [
         "# Resumen de glifos — XFont",
         "",
         f"Generado: {generated}",
@@ -253,10 +289,9 @@ def write_catalog(data, generated):
         "|---|---|---:|---|---|",
     ]
     for group in groups:
-        summary_lines.append(
-            f"| `{group['key']}` | {esc_md(group['label'])} | {group['count']:,} | `U+{group['min']:04X}`–`U+{group['max']:04X}` | {esc_md(group['note'])} |"
-        )
-    summary_lines.extend([
+        label, note = group_text(group, "es")
+        lines.append(f"| `{group['key']}` | {esc_md(label)} | {group['count']:,} | `U+{group['min']:04X}`–`U+{group['max']:04X}` | {esc_md(note)} |")
+    lines.extend([
         "",
         "## Glifos de marca",
         "",
@@ -272,15 +307,15 @@ def write_catalog(data, generated):
     ])
     for entry in entries:
         if entry["kind"] == "micro":
-            summary_lines.append(f"| `{entry['primary']}` | `{entry['codepoint']}` | {entry['size']} u |")
-    summary_lines.extend([
+            lines.append(f"| `{entry['primary']}` | `{entry['codepoint']}` | {entry['size']} u |")
+    lines.extend([
         "",
-        "Los catálogos completos están en `glifos.md` (legible), `glifos.csv` y `glifos.json` (machine-readable).",
+        "Catálogo completo: `glifos.md`; datos: `../glifos.csv` y `../glifos.json`; versión en inglés: `../en/glyphs.md` y `../en/glyphs-summary.md`.",
         "",
     ])
-    (DOCS / "glifos-resumen.md").write_text("\n".join(summary_lines), encoding="utf-8")
+    (DOCS / "es" / "glifos-resumen.md").write_text("\n".join(lines), encoding="utf-8")
 
-    md_lines = [
+    md = [
         "# Catálogo completo de glifos — XFont",
         "",
         f"Generado: {generated} a partir de `{FONT_PATH.name}` (Hack 3.003 + Nerd Fonts {totals['nerd_fonts_reference']} + brand + micro-x).",
@@ -289,7 +324,7 @@ def write_catalog(data, generated):
         "",
         f"Cada glifo con contorno (salvo los {totals['by_kind'].get('micro', 0)} micro-x) lleva además la x incrustada de {watermark['size']:.0f} unidades (trazo {watermark['stroke']:.0f}%). Se excluyen {totals['excluded_control']} codepoints de control ({', '.join(totals['excluded_codepoints'])}).",
         "",
-        "La columna Carácter usa referencias numéricas HTML (`&#x...;`) para evitar problemas con caracteres especiales; para copiar el carácter real usar `glifos.csv`/`glifos.json` o la galería de `../preview.html`.",
+        "La columna Carácter usa referencias numéricas HTML (`&#x...;`) para evitar problemas con caracteres especiales; para copiar el carácter real usar `../glifos.csv`/`../glifos.json` o la galería de `../../preview.html`. Versión en inglés: `../en/glyphs.md`.",
         "",
         "## Índice de grupos",
         "",
@@ -297,32 +332,131 @@ def write_catalog(data, generated):
         "|---|---|---:|---|",
     ]
     for group in groups:
-        md_lines.append(
-            f"| [{esc_md(group['label'])}](#grupo-{group['key']}) | `{group['key']}` | {group['count']:,} | `U+{group['min']:04X}`–`U+{group['max']:04X}` |"
-        )
-    md_lines.append("")
+        label, _ = group_text(group, "es")
+        md.append(f"| [{esc_md(label)}](#grupo-{group['key']}) | `{group['key']}` | {group['count']:,} | `U+{group['min']:04X}`–`U+{group['max']:04X}` |")
+    md.append("")
     by_group = defaultdict(list)
     for entry in entries:
         by_group[entry["group"]].append(entry)
     for group in groups:
         key = group["key"]
-        md_lines.extend([
+        label, note = group_text(group, "es")
+        md.extend([
             f"<a id=\"grupo-{key}\"></a>",
             "",
-            f"## {group['label']} ({group['count']:,})",
+            f"## {label} ({group['count']:,})",
             "",
-            f"{group['note']}. Rango `U+{group['min']:04X}`–`U+{group['max']:04X}`.",
+            f"{note}. Rango `U+{group['min']:04X}`–`U+{group['max']:04X}`.",
             "",
             "| Código | Carácter | Nombre / alias | Tipo | Tamaño (u) |",
             "|---|---|---|---|---:|",
         ])
         for entry in by_group[key]:
-            character = f"&#x{entry['hex']};"
-            name = esc_md(" / ".join(entry["names"]))
             size = entry["size"] if entry["size"] is not None else ""
-            md_lines.append(f"| `{entry['codepoint']}` | {character} | {name} | {entry['kind']} | {size} |")
-        md_lines.append("")
-    (DOCS / "glifos.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+            md.append(f"| `{entry['codepoint']}` | &#x{entry['hex']}; | {esc_md(' / '.join(entry['names']))} | {entry['kind']} | {size} |")
+        md.append("")
+    (DOCS / "es" / "glifos.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+
+
+def write_catalog_en(data, generated, totals):
+    entries = data["entries"]
+    groups = data["groups"]
+    watermark = data["watermark"]
+    lines = [
+        "# Glyph summary — XFont",
+        "",
+        f"Generated: {generated}",
+        "",
+        f"- Font analyzed: `{FONT_PATH.name}` (Regular)",
+        f"- Codepoints mapped in cmap: {totals['mapped']:,}",
+        f"- Catalogued glyphs: {totals['catalogued']:,}",
+        f"- Excluded non-rendering control codepoints: {totals['excluded_control']:,} ({', '.join(totals['excluded_codepoints'])})",
+        f"- Nerd Fonts {totals['nerd_fonts_reference']}: {totals['by_kind'].get('nerd', 0):,} unique codepoints (10,995 names with aliases)",
+        f"- Brand glyphs: {totals['by_kind'].get('brand', 0)}",
+        f"- Extra micro-x: {totals['by_kind'].get('micro', 0)}",
+        f"- Hack non-PUA base: {totals['by_kind'].get('base', 0):,}",
+        f"- Embedded x watermark: {watermark['size']:.0f} units ({watermark['size'] / 2048 * 100:.3f}% of em), stroke {watermark['stroke']:.0f}%, bottom-right of the cell",
+        "",
+        "| Key | Group | Glyphs | Range | Description |",
+        "|---|---|---:|---|---|",
+    ]
+    for group in groups:
+        label, note = group_text(group, "en")
+        lines.append(f"| `{group['key']}` | {esc_md(label)} | {group['count']:,} | `U+{group['min']:04X}`–`U+{group['max']:04X}` | {esc_md(note)} |")
+    lines.extend([
+        "",
+        "## Brand glyphs",
+        "",
+        "| Glyph | Codepoint | Description | Size |",
+        "|---|---|---|---:|",
+        "| `xfont-xlinux` | `U+F1B05` | Stylized X from the official X Linux icon | 1100 u |",
+        "| `xfont-kavrion` | `U+F1B06` | Kavrion organization logo (official avatar) | 1100 u |",
+        "",
+        "## Extra micro-x",
+        "",
+        "| Glyph | Codepoint | Size |",
+        "|---|---|---:|",
+    ])
+    for entry in entries:
+        if entry["kind"] == "micro":
+            lines.append(f"| `{entry['primary']}` | `{entry['codepoint']}` | {entry['size']} u |")
+    lines.extend([
+        "",
+        "Full catalog: `glyphs.md`; data: `../glifos.csv` and `../glifos.json`; Spanish version: `../es/glifos.md` and `../es/glifos-resumen.md`.",
+        "",
+    ])
+    (DOCS / "en" / "glyphs-summary.md").write_text("\n".join(lines), encoding="utf-8")
+
+    md = [
+        "# Complete glyph catalog — XFont",
+        "",
+        f"Generated: {generated} from `{FONT_PATH.name}` (Hack 3.003 + Nerd Fonts {totals['nerd_fonts_reference']} + brand + micro-x).",
+        "",
+        f"**Total catalogued: {len(entries):,} glyphs** — {totals['by_kind'].get('nerd', 0):,} Nerd Fonts + {totals['by_kind'].get('brand', 0)} brand + {totals['by_kind'].get('micro', 0)} micro-x + {totals['by_kind'].get('base', 0):,} Hack non-PUA base.",
+        "",
+        f"Every outlined glyph (except the {totals['by_kind'].get('micro', 0)} micro-x) also carries the embedded x watermark of {watermark['size']:.0f} units (stroke {watermark['stroke']:.0f}%). {totals['excluded_control']} control codepoints are excluded ({', '.join(totals['excluded_codepoints'])}).",
+        "",
+        "The Character column uses HTML numeric references (`&#x...;`) to avoid special-character issues; use `../glifos.csv`/`../glifos.json` or the `../../preview.html` gallery to copy actual characters. Spanish version: `../es/glifos.md`.",
+        "",
+        "## Group index",
+        "",
+        "| Group | Key | Glyphs | Range |",
+        "|---|---|---:|---|",
+    ]
+    for group in groups:
+        label, _ = group_text(group, "en")
+        md.append(f"| [{esc_md(label)}](#group-{group['key']}) | `{group['key']}` | {group['count']:,} | `U+{group['min']:04X}`–`U+{group['max']:04X}` |")
+    md.append("")
+    by_group = defaultdict(list)
+    for entry in entries:
+        by_group[entry["group"]].append(entry)
+    for group in groups:
+        key = group["key"]
+        label, note = group_text(group, "en")
+        md.extend([
+            f"<a id=\"group-{key}\"></a>",
+            "",
+            f"## {label} ({group['count']:,})",
+            "",
+            f"{note}. Range `U+{group['min']:04X}`–`U+{group['max']:04X}`.",
+            "",
+            "| Codepoint | Character | Name / aliases | Kind | Size (u) |",
+            "|---|---|---|---|---:|",
+        ])
+        for entry in by_group[key]:
+            size = entry["size"] if entry["size"] is not None else ""
+            md.append(f"| `{entry['codepoint']}` | &#x{entry['hex']}; | {esc_md(' / '.join(entry['names']))} | {entry['kind']} | {size} |")
+        md.append("")
+    (DOCS / "en" / "glyphs.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+
+
+def write_catalog(data, generated):
+    totals = catalog_totals(data)
+    for directory in (DOCS, DOCS / "es", DOCS / "en"):
+        directory.mkdir(parents=True, exist_ok=True)
+    write_data_files(data, generated, totals)
+    write_catalog_es(data, generated, totals)
+    write_catalog_en(data, generated, totals)
     return totals
 
 
@@ -347,19 +481,86 @@ def read_log(path, max_lines=None):
     return sanitize_paths("\n".join(lines))
 
 
-def write_salidas(data, totals, generated):
+ARTIFACT_PATHS = [
+    "README.md",
+    "ROADMAP.md",
+    "CREDITS.md",
+    "MANIFEST.md",
+    "manifest.json",
+    "LICENSE",
+    "OFL.txt",
+    "LICENSE-MIT",
+    ".gitignore",
+    "LICENSES/README.md",
+    "LICENSES/XLinux-Kavrion-GPL.md",
+    "LICENSES/GPL-3.0-or-later.txt",
+    "src/xglyphs.ttf",
+    "src/symbols.json",
+    "src/watermark.json",
+    "preview.html",
+    "preview-glyphs.js",
+    "web/fonts.css",
+    "docs/README.md",
+    "docs/en/README.md",
+    "docs/en/fonts.md",
+    "docs/en/usage.md",
+    "docs/en/scripts.md",
+    "docs/en/licensing.md",
+    "docs/en/glyphs.md",
+    "docs/en/glyphs-summary.md",
+    "docs/en/outputs.md",
+    "docs/es/README.md",
+    "docs/es/fuentes.md",
+    "docs/es/uso.md",
+    "docs/es/scripts.md",
+    "docs/es/licencias.md",
+    "docs/es/glifos.md",
+    "docs/es/glifos-resumen.md",
+    "docs/es/salidas.md",
+    "docs/glifos.csv",
+    "docs/glifos.json",
+]
+
+
+def collect_output_data():
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8")) if MANIFEST_PATH.is_file() else None
+    web_rows = []
+    for base in sorted((ROOT / "web").glob("*-base.woff2")):
+        target = base.name[:-len("-base.woff2")]
+        icons = ROOT / "web" / f"{target}-icons.woff2"
+        web_rows.append((target, base.stat().st_size, icons.stat().st_size if icons.is_file() else 0))
+    artifacts = []
+    for rel in ARTIFACT_PATHS:
+        path = ROOT / rel
+        if path.is_file():
+            artifacts.append((rel, path.stat().st_size))
+    log_sections = [
+        ("fetch_resources.sh", LOGS / "fetch_resources.log", None),
+        ("make_symbol_font.py (src/xglyphs.ttf generation)", LOGS / "symbols.log", None),
+        ("build_fonts.sh (latest run)", latest_log("build_all*.log"), None),
+        ("rename_font.py + apply_micro_x.py + watermark_x.py (XFont-Regular.log tail)", LOGS / "XFont-Regular.log", 24),
+        ("web_subsets.sh (latest run)", latest_log("web_all*.log"), None),
+        ("build_preview.py", LOGS / "build_preview.log", None),
+        ("inspect_font.py XFont-Regular.ttf (excerpt)", LOGS / "inspect_XFont-Regular.log", 28),
+    ]
+    log_sections = [(title, path, content) for title, path, lines in log_sections for content in [read_log(path, lines)]]
+    log_files = sorted(path for path in LOGS.glob("*.log") if path.name not in ("build_docs.log", "build_docs_es.log", "build_docs_en.log")) if LOGS.is_dir() else []
+    return manifest, web_rows, artifacts, log_sections, log_files
+
+
+def write_salidas(data, totals, generated):
+    manifest, web_rows, artifacts, log_sections, log_files = collect_output_data()
     lines = [
         "# Salidas de los scripts — XFont",
         "",
         f"Generado: {generated}",
         "",
-        "Rutas relativas a la raíz del repositorio (`fonts/`); esta carpeta es `fonts/docs/`. Los logs históricos y actuales están en `build/logs/`.",
+        "Rutas relativas a la raíz del repositorio (`fonts/`); esta carpeta es `fonts/docs/es/`. Los logs históricos y actuales están en `build/logs/`.",
         "",
         "## Resumen de artefactos",
         "",
-        f"- Fuentes TTF finales: **12** (`XFont-*`, `XFontMono-*`, `XFontPropo-*`)",
-        f"- Catálogo de glifos: **{totals['catalogued']:,}** glifos en `docs/glifos.md`, `docs/glifos.csv`, `docs/glifos.json`, `docs/glifos-resumen.md`",
+        "- Fuentes TTF finales: **12** (`XFont-*`, `XFontMono-*`, `XFontPropo-*`)",
+        f"- Catálogo de glifos: **{totals['catalogued']:,}** glifos en `docs/es/glifos.md`, `docs/es/glifos-resumen.md`, `docs/glifos.csv`, `docs/glifos.json` y las versiones en inglés `docs/en/glyphs.md`, `docs/en/glyphs-summary.md`",
         f"- x incrustada: {data['watermark']['size']:.0f} unidades ({data['watermark']['size'] / 2048 * 100:.3f}% del em), trazo {data['watermark']['stroke']:.0f}%, bbox `[969, -471, 1225, -215]`",
         "- Subsets web: 24 WOFF2 (`web/*.woff2`) + `web/fonts.css`",
         "- Datos de galería: `preview-glyphs.js`; página: `preview.html`",
@@ -383,21 +584,10 @@ def write_salidas(data, totals, generated):
             f"Total: {manifest['totals']['fonts']} fuentes, {manifest['totals']['bytes']:,} bytes. SHA-256 completos en `manifest.json`.",
             "",
         ])
-
-    web_rows = []
-    for base in sorted((ROOT / "web").glob("*-base.woff2")):
-        target = base.name[:-len("-base.woff2")]
-        icons = ROOT / "web" / f"{target}-icons.woff2"
-        web_rows.append((target, base.stat().st_size, icons.stat().st_size if icons.is_file() else 0))
     if web_rows:
         base_total = sum(row[1] for row in web_rows)
         icons_total = sum(row[2] for row in web_rows)
-        lines.extend([
-            "### Subsets web (`web_subsets.sh`)",
-            "",
-            "| Fuente | Base WOFF2 | Iconos WOFF2 |",
-            "|---|---:|---:|",
-        ])
+        lines.extend(["### Subsets web (`web_subsets.sh`)", "", "| Fuente | Base WOFF2 | Iconos WOFF2 |", "|---|---:|---:|"])
         for target, base_size, icons_size in web_rows:
             lines.append(f"| `{target}` | {base_size:,} B | {icons_size:,} B |")
         lines.extend([
@@ -406,35 +596,9 @@ def write_salidas(data, totals, generated):
             f"Total web: {base_total + icons_total:,} bytes. `web/fonts.css`: {(ROOT / 'web' / 'fonts.css').stat().st_size:,} bytes, 24 caras `@font-face`.",
             "",
         ])
-
-    artifact_paths = [
-        "src/xglyphs.ttf",
-        "src/symbols.json",
-        "src/watermark.json",
-        "preview-glyphs.js",
-        "preview.html",
-        "MANIFEST.md",
-        "manifest.json",
-        "docs/glifos.md",
-        "docs/glifos.csv",
-        "docs/glifos.json",
-        "docs/glifos-resumen.md",
-        "docs/README.md",
-        "docs/scripts.md",
-        "docs/licencias.md",
-        "LICENSE",
-        "OFL.txt",
-        "LICENSE-MIT",
-        "LICENSES/README.md",
-        "LICENSES/XLinux-Kavrion-GPL.md",
-        "LICENSES/GPL-3.0-or-later.txt",
-        ".gitignore",
-    ]
     lines.extend(["### Archivos generados / documentación", "", "| Archivo | Bytes |", "|---|---:|"])
-    for rel in artifact_paths:
-        path = ROOT / rel
-        if path.is_file():
-            lines.append(f"| `{rel}` | {path.stat().st_size:,} |")
+    for rel, size in artifacts:
+        lines.append(f"| `{rel}` | {size:,} |")
     lines.append("")
 
     if manifest:
@@ -449,45 +613,36 @@ def write_salidas(data, totals, generated):
         lines.extend(["```", ""])
 
     lines.extend(["## Salidas de los scripts (extractos reales)", ""])
-    log_sections = [
-        ("fetch_resources.sh", LOGS / "fetch_resources.log", None),
-        ("make_symbol_font.py (generación de src/xglyphs.ttf)", LOGS / "symbols.log", None),
-        ("build_fonts.sh (última corrida)", latest_log("build_all*.log"), None),
-        ("rename_font.py + apply_micro_x.py + watermark_x.py (XFont-Regular.log, cola)", LOGS / "XFont-Regular.log", 24),
-        ("web_subsets.sh (última corrida)", latest_log("web_all*.log"), None),
-        ("build_preview.py", LOGS / "build_preview.log", None),
-        ("inspect_font.py XFont-Regular.ttf (extracto)", LOGS / "inspect_XFont-Regular.log", 28),
-    ]
-    for title, path, max_lines in log_sections:
-        content = read_log(path, max_lines)
-        lines.append(f"### {title}")
+    es_titles = {
+        "fetch_resources.sh": "fetch_resources.sh",
+        "make_symbol_font.py (src/xglyphs.ttf generation)": "make_symbol_font.py (generación de src/xglyphs.ttf)",
+        "build_fonts.sh (latest run)": "build_fonts.sh (última corrida)",
+        "rename_font.py + apply_micro_x.py + watermark_x.py (XFont-Regular.log tail)": "rename_font.py + apply_micro_x.py + watermark_x.py (cola de XFont-Regular.log)",
+        "web_subsets.sh (latest run)": "web_subsets.sh (última corrida)",
+        "build_preview.py": "build_preview.py",
+        "inspect_font.py XFont-Regular.ttf (excerpt)": "inspect_font.py XFont-Regular.ttf (extracto)",
+    }
+    for title, path, content in log_sections:
+        lines.append(f"### {es_titles.get(title, title)}")
         lines.append("")
         if content:
-            if title.startswith("build_fonts.sh"):
-                lines.append(f"Log: `{path.relative_to(ROOT)}`")
-                lines.append("")
-            elif title.startswith("web_subsets.sh") and path:
-                lines.append(f"Log: `{path.relative_to(ROOT)}`")
-                lines.append("")
-            lines.append("```text")
-            lines.append(content)
-            lines.append("```")
+            if title.startswith("build_fonts.sh") or title.startswith("web_subsets.sh"):
+                if path:
+                    lines.append(f"Log: `{path.relative_to(ROOT)}`")
+                    lines.append("")
+            lines.extend(["```text", content, "```"])
         else:
             lines.append("Sin log capturado; ejecutar el script para regenerar la salida.")
         lines.append("")
-
     lines.extend([
         "### build_docs.py (esta generación)",
         "",
         "```text",
-        f"Catálogo: {totals['catalogued']:,} glifos en {len(data['groups'])} grupos -> docs/glifos.md, docs/glifos.csv, docs/glifos.json, docs/glifos-resumen.md",
+        f"Catálogo: {totals['catalogued']:,} glifos en {len(data['groups'])} grupos -> docs/es/glifos.md, docs/es/glifos-resumen.md, docs/en/glyphs.md, docs/en/glyphs-summary.md, docs/glifos.csv, docs/glifos.json",
+        f"Salidas -> docs/es/salidas.md y docs/en/outputs.md",
         f"Excluidos por control: {totals['excluded_control']} ({', '.join(totals['excluded_codepoints'])})",
         "```",
         "",
-    ])
-
-    log_files = sorted(path for path in LOGS.glob("*.log") if path.name != "build_docs.log") if LOGS.is_dir() else []
-    lines.extend([
         "## Inventario de logs (`build/logs/`)",
         "",
         f"Total de logs: {len(log_files)}.",
@@ -502,7 +657,109 @@ def write_salidas(data, totals, generated):
         "Los logs de build por fuente (`XFont-*.log`) y de subsets (`*-web.log`) se sobrescriben en cada corrida; los resúmenes `build_all_*.log` / `web_all_*.log` conservan corridas anteriores.",
         "",
     ])
-    (DOCS / "salidas.md").write_text("\n".join(lines), encoding="utf-8")
+    (DOCS / "es" / "salidas.md").write_text("\n".join(lines), encoding="utf-8")
+
+
+def write_outputs_en(data, totals, generated):
+    manifest, web_rows, artifacts, log_sections, log_files = collect_output_data()
+    lines = [
+        "# Script outputs — XFont",
+        "",
+        f"Generated: {generated}",
+        "",
+        "Paths are relative to the repository root (`fonts/`); this folder is `fonts/docs/en/`. Current and historical logs live in `build/logs/`.",
+        "",
+        "## Artifact summary",
+        "",
+        "- Final TTF fonts: **12** (`XFont-*`, `XFontMono-*`, `XFontPropo-*`)",
+        f"- Glyph catalog: **{totals['catalogued']:,}** glyphs in `docs/en/glyphs.md`, `docs/en/glyphs-summary.md`, `docs/glifos.csv`, `docs/glifos.json` and the Spanish versions `docs/es/glifos.md`, `docs/es/glifos-resumen.md`",
+        f"- Embedded x watermark: {data['watermark']['size']:.0f} units ({data['watermark']['size'] / 2048 * 100:.3f}% of em), stroke {data['watermark']['stroke']:.0f}%, bbox `[969, -471, 1225, -215]`",
+        "- Web subsets: 24 WOFF2 files (`web/*.woff2`) plus `web/fonts.css`",
+        "- Gallery data: `preview-glyphs.js`; page: `preview.html`",
+        "- Custom symbols: `src/symbols.json` -> `src/xglyphs.ttf` (7 glyphs + .notdef)",
+        "",
+    ]
+    if manifest:
+        lines.extend([
+            "### Fonts (from `manifest.json`)",
+            "",
+            "| File | Family | Style | Bytes | Glyphs | cmap | NF 3.5.1 | Brand | Micro-x | Embedded x | SHA-256 |",
+            "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|",
+        ])
+        for info in manifest["fonts"]:
+            watermark = info.get("watermark", {})
+            lines.append(
+                f"| `{info['file']}` | {info.get('family', '')} | {info.get('style', '')} | {info.get('bytes', 0):,} | {info.get('glyphs', 0):,} | {info.get('cmap', 0):,} | {info.get('nf_covered', 0):,}/{info.get('nf_reference_total', 0):,} | {len(info.get('brand_glyphs', []))}/2 | {len(info.get('micro_x', []))}/5 | {watermark.get('watermarked', 0):,}/{watermark.get('eligible', 0):,} | `{info.get('sha256', '')[:16]}…` |"
+            )
+        lines.extend([
+            "",
+            f"Total: {manifest['totals']['fonts']} fonts, {manifest['totals']['bytes']:,} bytes. Full SHA-256 hashes are in `manifest.json`.",
+            "",
+        ])
+    if web_rows:
+        base_total = sum(row[1] for row in web_rows)
+        icons_total = sum(row[2] for row in web_rows)
+        lines.extend(["### Web subsets (`web_subsets.sh`)", "", "| Font | Base WOFF2 | Icons WOFF2 |", "|---|---:|---:|"])
+        for target, base_size, icons_size in web_rows:
+            lines.append(f"| `{target}` | {base_size:,} B | {icons_size:,} B |")
+        lines.extend([
+            f"| **Total** | **{base_total:,} B** | **{icons_total:,} B** |",
+            "",
+            f"Web total: {base_total + icons_total:,} bytes. `web/fonts.css`: {(ROOT / 'web' / 'fonts.css').stat().st_size:,} bytes, 24 `@font-face` rules.",
+            "",
+        ])
+    lines.extend(["### Generated files / documentation", "", "| File | Bytes |", "|---|---:|"])
+    for rel, size in artifacts:
+        lines.append(f"| `{rel}` | {size:,} |")
+    lines.append("")
+
+    if manifest:
+        lines.extend(["## Verification (`verify_family.py --write-manifest`)", "", "```"])
+        for info in manifest["fonts"]:
+            watermark = info.get("watermark", {})
+            status = "OK" if not info.get("errors") else "FAIL"
+            lines.append(
+                f"[{status}] {info['file']}: {info.get('bytes', 0):,} bytes | {info.get('glyphs', 0):,} glyphs | cmap {info.get('cmap', 0):,} | NF {info.get('nf_covered', 0):,}/{info.get('nf_reference_total', 0):,} | base {info.get('base_covered', 0):,}/{info.get('base_codepoints', 0):,} | micro-x {len(info.get('micro_x', []))}/5 | brand {len(info.get('brand_glyphs', []))}/2 | x in glyphs {watermark.get('watermarked', 0):,}/{watermark.get('eligible', 0):,}"
+            )
+        lines.append(f"OK: {manifest['totals']['fonts']}/12 fonts verified, {manifest['totals']['bytes']:,} bytes total")
+        lines.extend(["```", ""])
+
+    lines.extend(["## Script outputs (real excerpts)", ""])
+    for title, path, content in log_sections:
+        lines.append(f"### {title}")
+        lines.append("")
+        if content:
+            if (title.startswith("build_fonts.sh") or title.startswith("web_subsets.sh")) and path:
+                lines.append(f"Log: `{path.relative_to(ROOT)}`")
+                lines.append("")
+            lines.extend(["```text", content, "```"])
+        else:
+            lines.append("No log captured; run the script to regenerate this output.")
+        lines.append("")
+    lines.extend([
+        "### build_docs.py (this run)",
+        "",
+        "```text",
+        f"Catalog: {totals['catalogued']:,} glyphs in {len(data['groups'])} groups -> docs/en/glyphs.md, docs/en/glyphs-summary.md, docs/es/glifos.md, docs/es/glifos-resumen.md, docs/glifos.csv, docs/glifos.json",
+        "Outputs -> docs/en/outputs.md and docs/es/salidas.md",
+        f"Excluded controls: {totals['excluded_control']} ({', '.join(totals['excluded_codepoints'])})",
+        "```",
+        "",
+        "## Log inventory (`build/logs/`)",
+        "",
+        f"Total logs: {len(log_files)}.",
+        "",
+        "| Log | Bytes |",
+        "|---|---:|",
+    ])
+    for path in log_files:
+        lines.append(f"| `{path.relative_to(ROOT)}` | {path.stat().st_size:,} |")
+    lines.extend([
+        "",
+        "Per-font build logs (`XFont-*.log`) and subset logs (`*-web.log`) are overwritten on each run; `build_all_*.log` and `web_all_*.log` keep previous runs.",
+        "",
+    ])
+    (DOCS / "en" / "outputs.md").write_text("\n".join(lines), encoding="utf-8")
 
 
 def main():
@@ -512,13 +769,15 @@ def main():
     except Exception as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
-    DOCS.mkdir(parents=True, exist_ok=True)
+    for directory in (DOCS, DOCS / "es", DOCS / "en"):
+        directory.mkdir(parents=True, exist_ok=True)
     totals = write_catalog(data, generated)
     write_salidas(data, totals, generated)
-    print(f"Catálogo: {totals['catalogued']:,} glifos en {len(data['groups'])} grupos -> docs/glifos.md, docs/glifos.csv, docs/glifos.json, docs/glifos-resumen.md")
+    write_outputs_en(data, totals, generated)
+    print(f"Catálogo: {totals['catalogued']:,} glifos en {len(data['groups'])} grupos -> docs/es/glifos.md, docs/es/glifos-resumen.md, docs/en/glyphs.md, docs/en/glyphs-summary.md, docs/glifos.csv, docs/glifos.json")
     print(f"Excluidos por control: {totals['excluded_control']} ({', '.join(totals['excluded_codepoints'])})")
     print(f"Tipos: {dict(totals['by_kind'])}")
-    print("Generado: docs/salidas.md")
+    print("Generado: docs/es/salidas.md y docs/en/outputs.md")
     return 0
 
 

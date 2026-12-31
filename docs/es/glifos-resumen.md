@@ -1,6 +1,6 @@
 # Resumen de glifos — XFont
 
-Generado: 2026-12-31T15:24:07Z
+Generado: 2026-12-31T15:32:27Z
 
 - Fuente analizada: `XFont-Regular.ttf` (Regular)
 - Codepoints mapeados en el cmap: 12,422
@@ -51,4 +51,4 @@ Generado: 2026-12-31T15:24:07Z
 | `xfont-x-small` | `U+F1B03` | 128 u |
 | `xfont-x-medium` | `U+F1B04` | 208 u |
 
-Los catálogos completos están en `glifos.md` (legible), `glifos.csv` y `glifos.json` (machine-readable).
+Catálogo completo: `glifos.md`; datos: `../glifos.csv` y `../glifos.json`; versión en inglés: `../en/glyphs.md` y `../en/glyphs-summary.md`.

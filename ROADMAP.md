@@ -107,7 +107,7 @@ Diseño: x geométrica (dos trazos cruzados), centrada en la celda (avance 1233,
 - [x] `scripts/verify_family.py` (cobertura, nombres, licencias, micro-x, brand, x incrustada, checksums, manifiesto).
 - [x] `scripts/web_subsets.sh` (WOFF2 base + iconos y `web/fonts.css`).
 - [x] `scripts/build_preview.py` (datos de la galería completa de glifos; 12,420 en 19 grupos).
-- [x] `scripts/build_docs.py` (catálogo completo de glifos en `fonts/docs/glifos.md|csv|json|resumen` y `docs/salidas.md`).
+- [x] `scripts/build_docs.py` (catálogos bilingües en `docs/es/` y `docs/en/`, datos en `docs/glifos.csv` y `docs/glifos.json`, salidas en `docs/es/salidas.md` y `docs/en/outputs.md`).
 - [x] `scripts/requirements.txt` y README de reproducción.
 
 ### Fase 5 — Compilación de las 12 fuentes
@@ -133,7 +133,7 @@ Diseño: x geométrica (dos trazos cruzados), centrada en la celda (avance 1233,
 - [x] `fonts/preview.html` con estilos, muestra de la x incrustada (glifos a 220 px), glifos de marca, micro-x, y galería completa de 12,420 glifos (búsqueda, filtro por set, tamaño ajustable, copia al clic) + `preview-glyphs.js`.
 - [x] Subsets WOFF2 base/iconos para las 12 variantes en `fonts/web/` (base 1,327,952 bytes; iconos 12,568,156 bytes; total 13,896,108 bytes) + `web/fonts.css`, regenerados con brand y x de 128 u.
 - [x] `CREDITS.md`, `LICENSES/icons/README.md`, `refs/`, `src/brand/README.md`.
-- [x] Carpeta `fonts/docs/`: `README.md`, `scripts.md` (uso de scripts), `salidas.md` (salidas reales), `glifos.md` + `glifos.csv` + `glifos.json` + `glifos-resumen.md` (12,420 códigos de glifos) y `licencias.md` (análisis y recomendación: OFL-1.1 fuentes + MIT scripts/docs).
+- [x] Carpeta `fonts/docs/`: hub `README.md`, docs separados por idioma en `docs/es/` (`README.md`, `fuentes.md`, `uso.md`, `scripts.md`, `licencias.md`, `glifos.md`, `glifos-resumen.md`, `salidas.md`) y `docs/en/` (`README.md`, `fonts.md`, `usage.md`, `scripts.md`, `licensing.md`, `glyphs.md`, `glyphs-summary.md`, `outputs.md`), más datos en `docs/glifos.csv` y `docs/glifos.json` (12,420 códigos).
 - [x] Licencias aplicadas: `LICENSE`/`OFL.txt` (SIL OFL 1.1 para fuentes), `LICENSE-MIT` (MIT para scripts/docs/diseños propios), `LICENSES/README.md` (mapa), `LICENSES/XLinux-Kavrion-GPL.md` + `LICENSES/GPL-3.0-or-later.txt` (origen GPL y autorización del dueño para los glifos de marca), copyright X <x@xscriptor.com>.
 - [x] `.gitignore` en `fonts/` (excluye `.venv/`, `tools/`, `build/`, `src/xglyphs.ttf`, caches y temporales).
 - [x] Roadmap actualizado.
@@ -158,7 +158,7 @@ JOBS=6 scripts/web_subsets.sh
 .venv/bin/python scripts/build_docs.py
 ```
 
-Todo el detalle de comandos y estructura está en `fonts/docs/` (`README.md`, `scripts.md`, `salidas.md`, `glifos.md`, `licencias.md`) y `fonts/README.md`.
+Todo el detalle de comandos y estructura está en `fonts/docs/` (`docs/README.md`, `docs/en/`, `docs/es/`) y `fonts/README.md`.
 
 ## Futuro / fuera de alcance
 

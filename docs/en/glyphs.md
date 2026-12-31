@@ -1,55 +1,55 @@
-# Catálogo completo de glifos — XFont
+# Complete glyph catalog — XFont
 
-Generado: 2026-12-31T15:24:07Z a partir de `XFont-Regular.ttf` (Hack 3.003 + Nerd Fonts 3.5.1 + brand + micro-x).
+Generated: 2026-12-31T15:32:27Z from `XFont-Regular.ttf` (Hack 3.003 + Nerd Fonts 3.5.1 + brand + micro-x).
 
-**Total catalogado: 12,420 glifos** — 10,617 Nerd Fonts + 2 brand + 5 micro-x + 1,796 base Hack no-PUA.
+**Total catalogued: 12,420 glyphs** — 10,617 Nerd Fonts + 2 brand + 5 micro-x + 1,796 Hack non-PUA base.
 
-Cada glifo con contorno (salvo los 5 micro-x) lleva además la x incrustada de 256 unidades (trazo 12%). Se excluyen 2 codepoints de control (U+0000, U+000D).
+Every outlined glyph (except the 5 micro-x) also carries the embedded x watermark of 256 units (stroke 12%). 2 control codepoints are excluded (U+0000, U+000D).
 
-La columna Carácter usa referencias numéricas HTML (`&#x...;`) para evitar problemas con caracteres especiales; para copiar el carácter real usar `glifos.csv`/`glifos.json` o la galería de `../preview.html`.
+The Character column uses HTML numeric references (`&#x...;`) to avoid special-character issues; use `../glifos.csv`/`../glifos.json` or the `../../preview.html` gallery to copy actual characters. Spanish version: `../es/glifos.md`.
 
-## Índice de grupos
+## Group index
 
-| Grupo | Key | Glifos | Rango |
+| Group | Key | Glyphs | Range |
 |---|---|---:|---|
-| [XFont brand (X Linux / Kavrion)](#grupo-xfont-brand) | `xfont-brand` | 2 | `U+F1B05`–`U+F1B06` |
-| [XFont micro-x extra](#grupo-xfont) | `xfont` | 5 | `U+F1B00`–`U+F1B04` |
-| [Material Design Icons](#grupo-md) | `md` | 6,896 | `U+F0001`–`U+F1AF0` |
-| [Font Awesome](#grupo-fa) | `fa` | 1,476 | `U+ED00`–`U+F2FF` |
-| [Devicons](#grupo-dev) | `dev` | 601 | `U+E700`–`U+E958` |
-| [Codicons](#grupo-cod) | `cod` | 540 | `U+EA60`–`U+EC84` |
-| [Octicons](#grupo-oct) | `oct` | 310 | `U+2665`–`U+F533` |
-| [Weather Icons](#grupo-weather) | `weather` | 228 | `U+E300`–`U+E3E3` |
-| [Font Awesome Extension](#grupo-fae) | `fae` | 170 | `U+E200`–`U+E2A9` |
-| [Seti-UI + original](#grupo-seti) | `seti` | 149 | `U+E600`–`U+E6AA` |
-| [Font Logos](#grupo-linux) | `linux` | 134 | `U+F300`–`U+F385` |
-| [Seti / Custom](#grupo-custom) | `custom` | 44 | `U+E5FA`–`U+E6BB` |
-| [Powerline Extra](#grupo-ple) | `ple` | 33 | `U+E0A3`–`U+E0D7` |
-| [Powerline Symbols](#grupo-pl) | `pl` | 7 | `U+E0A0`–`U+E0B3` |
-| [Progress Indicators](#grupo-extra) | `extra` | 12 | `U+EE00`–`U+EE0B` |
-| [Pomicons](#grupo-pom) | `pom` | 11 | `U+E000`–`U+E00A` |
-| [IEC Power Symbols](#grupo-iec) | `iec` | 5 | `U+23FB`–`U+2B58` |
-| [Indent Guides](#grupo-indent) | `indent` | 1 | `U+E621`–`U+E621` |
-| [Base Hack (texto y símbolos no-PUA)](#grupo-base) | `base` | 1,796 | `U+0020`–`U+FEFF` |
+| [XFont brand (X Linux / Kavrion)](#group-xfont-brand) | `xfont-brand` | 2 | `U+F1B05`–`U+F1B06` |
+| [XFont micro-x extra](#group-xfont) | `xfont` | 5 | `U+F1B00`–`U+F1B04` |
+| [Material Design Icons](#group-md) | `md` | 6,896 | `U+F0001`–`U+F1AF0` |
+| [Font Awesome](#group-fa) | `fa` | 1,476 | `U+ED00`–`U+F2FF` |
+| [Devicons](#group-dev) | `dev` | 601 | `U+E700`–`U+E958` |
+| [Codicons](#group-cod) | `cod` | 540 | `U+EA60`–`U+EC84` |
+| [Octicons](#group-oct) | `oct` | 310 | `U+2665`–`U+F533` |
+| [Weather Icons](#group-weather) | `weather` | 228 | `U+E300`–`U+E3E3` |
+| [Font Awesome Extension](#group-fae) | `fae` | 170 | `U+E200`–`U+E2A9` |
+| [Seti-UI + original](#group-seti) | `seti` | 149 | `U+E600`–`U+E6AA` |
+| [Font Logos](#group-linux) | `linux` | 134 | `U+F300`–`U+F385` |
+| [Seti / Custom](#group-custom) | `custom` | 44 | `U+E5FA`–`U+E6BB` |
+| [Powerline Extra](#group-ple) | `ple` | 33 | `U+E0A3`–`U+E0D7` |
+| [Powerline Symbols](#group-pl) | `pl` | 7 | `U+E0A0`–`U+E0B3` |
+| [Progress Indicators](#group-extra) | `extra` | 12 | `U+EE00`–`U+EE0B` |
+| [Pomicons](#group-pom) | `pom` | 11 | `U+E000`–`U+E00A` |
+| [IEC Power Symbols](#group-iec) | `iec` | 5 | `U+23FB`–`U+2B58` |
+| [Indent Guides](#group-indent) | `indent` | 1 | `U+E621`–`U+E621` |
+| [Base Hack (text and non-PUA symbols)](#group-base) | `base` | 1,796 | `U+0020`–`U+FEFF` |
 
-<a id="grupo-xfont-brand"></a>
+<a id="group-xfont-brand"></a>
 
 ## XFont brand (X Linux / Kavrion) (2)
 
-Glifos de marca propios: X Linux y Kavrion. Rango `U+F1B05`–`U+F1B06`.
+Original brand glyphs: X Linux and Kavrion. Range `U+F1B05`–`U+F1B06`.
 
-| Código | Carácter | Nombre / alias | Tipo | Tamaño (u) |
+| Codepoint | Character | Name / aliases | Kind | Size (u) |
 |---|---|---|---|---:|
 | `U+F1B05` | &#xF1B05; | xfont-xlinux | brand | 1100 |
 | `U+F1B06` | &#xF1B06; | xfont-kavrion | brand | 1100 |
 
-<a id="grupo-xfont"></a>
+<a id="group-xfont"></a>
 
 ## XFont micro-x extra (5)
 
-5 glifos extra de x diminuta con codepoint propio. Rango `U+F1B00`–`U+F1B04`.
+Five extra micro-x glyphs with their own codepoint. Range `U+F1B00`–`U+F1B04`.
 
-| Código | Carácter | Nombre / alias | Tipo | Tamaño (u) |
+| Codepoint | Character | Name / aliases | Kind | Size (u) |
 |---|---|---|---|---:|
 | `U+F1B00` | &#xF1B00; | xfont-x-nano | micro | 32 |
 | `U+F1B01` | &#xF1B01; | xfont-x-micro | micro | 52 |
@@ -57,13 +57,13 @@ Glifos de marca propios: X Linux y Kavrion. Rango `U+F1B05`–`U+F1B06`.
 | `U+F1B03` | &#xF1B03; | xfont-x-small | micro | 128 |
 | `U+F1B04` | &#xF1B04; | xfont-x-medium | micro | 208 |
 
-<a id="grupo-md"></a>
+<a id="group-md"></a>
 
 ## Material Design Icons (6,896)
 
-Set md-* de Nerd Fonts. Rango `U+F0001`–`U+F1AF0`.
+Nerd Fonts md-* set. Range `U+F0001`–`U+F1AF0`.
 
-| Código | Carácter | Nombre / alias | Tipo | Tamaño (u) |
+| Codepoint | Character | Name / aliases | Kind | Size (u) |
 |---|---|---|---|---:|
 | `U+F0001` | &#xF0001; | md-vector_square | nerd |  |
 | `U+F0002` | &#xF0002; | md-access_point_network | nerd |  |
@@ -6962,13 +6962,13 @@ Set md-* de Nerd Fonts. Rango `U+F0001`–`U+F1AF0`.
 | `U+F1AEF` | &#xF1AEF; | md-sail_boat_sink | nerd |  |
 | `U+F1AF0` | &#xF1AF0; | md-lecturn | nerd |  |
 
-<a id="grupo-fa"></a>
+<a id="group-fa"></a>
 
 ## Font Awesome (1,476)
 
-Set fa-* de Nerd Fonts. Rango `U+ED00`–`U+F2FF`.
+Nerd Fonts fa-* set. Range `U+ED00`–`U+F2FF`.
 
-| Código | Carácter | Nombre / alias | Tipo | Tamaño (u) |
+| Codepoint | Character | Name / aliases | Kind | Size (u) |
 |---|---|---|---|---:|
 | `U+ED00` | &#xED00; | fa-location_dot | nerd |  |
 | `U+ED01` | &#xED01; | fa-medapps | nerd |  |
@@ -8447,13 +8447,13 @@ Set fa-* de Nerd Fonts. Rango `U+ED00`–`U+F2FF`.
 | `U+F2FE` | &#xF2FE; | fa-poo | nerd |  |
 | `U+F2FF` | &#xF2FF; | fa-magento | nerd |  |
 
-<a id="grupo-dev"></a>
+<a id="group-dev"></a>
 
 ## Devicons (601)
 
-Set dev-* de Nerd Fonts. Rango `U+E700`–`U+E958`.
+Nerd Fonts dev-* set. Range `U+E700`–`U+E958`.
 
-| Código | Carácter | Nombre / alias | Tipo | Tamaño (u) |
+| Codepoint | Character | Name / aliases | Kind | Size (u) |
 |---|---|---|---|---:|
 | `U+E700` | &#xE700; | dev-aarch64 | nerd |  |
 | `U+E701` | &#xE701; | dev-adonisjs | nerd |  |
@@ -9057,13 +9057,13 @@ Set dev-* de Nerd Fonts. Rango `U+E700`–`U+E958`.
 | `U+E957` | &#xE957; | dev-zsh | nerd |  |
 | `U+E958` | &#xE958; | dev-zustand | nerd |  |
 
-<a id="grupo-cod"></a>
+<a id="group-cod"></a>
 
 ## Codicons (540)
 
-Set cod-* de Nerd Fonts. Rango `U+EA60`–`U+EC84`.
+Nerd Fonts cod-* set. Range `U+EA60`–`U+EC84`.
 
-| Código | Carácter | Nombre / alias | Tipo | Tamaño (u) |
+| Codepoint | Character | Name / aliases | Kind | Size (u) |
 |---|---|---|---|---:|
 | `U+EA60` | &#xEA60; | cod-add | nerd |  |
 | `U+EA61` | &#xEA61; | cod-lightbulb | nerd |  |
@@ -9606,13 +9606,13 @@ Set cod-* de Nerd Fonts. Rango `U+EA60`–`U+EC84`.
 | `U+EC83` | &#xEC83; | cod-open_in_window | nerd |  |
 | `U+EC84` | &#xEC84; | cod-new_session | nerd |  |
 
-<a id="grupo-oct"></a>
+<a id="group-oct"></a>
 
 ## Octicons (310)
 
-Set oct-* de Nerd Fonts. Rango `U+2665`–`U+F533`.
+Nerd Fonts oct-* set. Range `U+2665`–`U+F533`.
 
-| Código | Carácter | Nombre / alias | Tipo | Tamaño (u) |
+| Codepoint | Character | Name / aliases | Kind | Size (u) |
 |---|---|---|---|---:|
 | `U+2665` | &#x2665; | oct-heart | nerd |  |
 | `U+26A1` | &#x26A1; | oct-zap | nerd |  |
@@ -9925,13 +9925,13 @@ Set oct-* de Nerd Fonts. Rango `U+2665`–`U+F533`.
 | `U+F532` | &#xF532; | oct-zoom_out | nerd |  |
 | `U+F533` | &#xF533; | oct-bookmark_slash | nerd |  |
 
-<a id="grupo-weather"></a>
+<a id="group-weather"></a>
 
 ## Weather Icons (228)
 
-Set weather-* de Nerd Fonts. Rango `U+E300`–`U+E3E3`.
+Nerd Fonts weather-* set. Range `U+E300`–`U+E3E3`.
 
-| Código | Carácter | Nombre / alias | Tipo | Tamaño (u) |
+| Codepoint | Character | Name / aliases | Kind | Size (u) |
 |---|---|---|---|---:|
 | `U+E300` | &#xE300; | weather-day_cloudy_gusts | nerd |  |
 | `U+E301` | &#xE301; | weather-day_cloudy_windy | nerd |  |
@@ -10162,13 +10162,13 @@ Set weather-* de Nerd Fonts. Rango `U+E300`–`U+E3E3`.
 | `U+E3E2` | &#xE3E2; | weather-moon_alt_waning_crescent_6 | nerd |  |
 | `U+E3E3` | &#xE3E3; | weather-moon_alt_new | nerd |  |
 
-<a id="grupo-fae"></a>
+<a id="group-fae"></a>
 
 ## Font Awesome Extension (170)
 
-Set fae-* de Nerd Fonts. Rango `U+E200`–`U+E2A9`.
+Nerd Fonts fae-* set. Range `U+E200`–`U+E2A9`.
 
-| Código | Carácter | Nombre / alias | Tipo | Tamaño (u) |
+| Codepoint | Character | Name / aliases | Kind | Size (u) |
 |---|---|---|---|---:|
 | `U+E200` | &#xE200; | fae-smaller | nerd |  |
 | `U+E201` | &#xE201; | fae-snowing | nerd |  |
@@ -10341,13 +10341,13 @@ Set fae-* de Nerd Fonts. Rango `U+E200`–`U+E2A9`.
 | `U+E2A8` | &#xE2A8; | fae-peach | nerd |  |
 | `U+E2A9` | &#xE2A9; | fae-pear | nerd |  |
 
-<a id="grupo-seti"></a>
+<a id="group-seti"></a>
 
 ## Seti-UI + original (149)
 
-Set seti-* de Nerd Fonts. Rango `U+E600`–`U+E6AA`.
+Nerd Fonts seti-* set. Range `U+E600`–`U+E6AA`.
 
-| Código | Carácter | Nombre / alias | Tipo | Tamaño (u) |
+| Codepoint | Character | Name / aliases | Kind | Size (u) |
 |---|---|---|---|---:|
 | `U+E600` | &#xE600; | seti-stylus | nerd |  |
 | `U+E601` | &#xE601; | seti-project | nerd |  |
@@ -10499,13 +10499,13 @@ Set seti-* de Nerd Fonts. Rango `U+E600`–`U+E6AA`.
 | `U+E6A9` | &#xE6A9; | seti-zig | nerd |  |
 | `U+E6AA` | &#xE6AA; | seti-zip | nerd |  |
 
-<a id="grupo-linux"></a>
+<a id="group-linux"></a>
 
 ## Font Logos (134)
 
-Set linux-* de Nerd Fonts (upstream 'unlicensed'). Rango `U+F300`–`U+F385`.
+Nerd Fonts linux-* set (upstream 'unlicensed'). Range `U+F300`–`U+F385`.
 
-| Código | Carácter | Nombre / alias | Tipo | Tamaño (u) |
+| Codepoint | Character | Name / aliases | Kind | Size (u) |
 |---|---|---|---|---:|
 | `U+F300` | &#xF300; | linux-alpine | nerd |  |
 | `U+F301` | &#xF301; | linux-aosc | nerd |  |
@@ -10642,13 +10642,13 @@ Set linux-* de Nerd Fonts (upstream 'unlicensed'). Rango `U+F300`–`U+F385`.
 | `U+F384` | &#xF384; | linux-ffmpeg | nerd |  |
 | `U+F385` | &#xF385; | linux-cachyos | nerd |  |
 
-<a id="grupo-custom"></a>
+<a id="group-custom"></a>
 
 ## Seti / Custom (44)
 
-Set custom-* de Nerd Fonts. Rango `U+E5FA`–`U+E6BB`.
+Nerd Fonts custom-* set. Range `U+E5FA`–`U+E6BB`.
 
-| Código | Carácter | Nombre / alias | Tipo | Tamaño (u) |
+| Codepoint | Character | Name / aliases | Kind | Size (u) |
 |---|---|---|---|---:|
 | `U+E5FA` | &#xE5FA; | custom-folder_npm | nerd |  |
 | `U+E5FB` | &#xE5FB; | custom-folder_git / custom-folder_git_branch | nerd |  |
@@ -10695,13 +10695,13 @@ Set custom-* de Nerd Fonts. Rango `U+E5FA`–`U+E6BB`.
 | `U+E6BA` | &#xE6BA; | custom-wireshark | nerd |  |
 | `U+E6BB` | &#xE6BB; | custom-obsidian | nerd |  |
 
-<a id="grupo-ple"></a>
+<a id="group-ple"></a>
 
 ## Powerline Extra (33)
 
-Set ple-* de Nerd Fonts. Rango `U+E0A3`–`U+E0D7`.
+Nerd Fonts ple-* set. Range `U+E0A3`–`U+E0D7`.
 
-| Código | Carácter | Nombre / alias | Tipo | Tamaño (u) |
+| Codepoint | Character | Name / aliases | Kind | Size (u) |
 |---|---|---|---|---:|
 | `U+E0A3` | &#xE0A3; | ple-column_number / ple-current_column | nerd |  |
 | `U+E0B4` | &#xE0B4; | ple-right_half_circle_thick | nerd |  |
@@ -10737,13 +10737,13 @@ Set ple-* de Nerd Fonts. Rango `U+E0A3`–`U+E0D7`.
 | `U+E0D6` | &#xE0D6; | ple-right_hard_divider_inverse | nerd |  |
 | `U+E0D7` | &#xE0D7; | ple-left_hard_divider_inverse | nerd |  |
 
-<a id="grupo-pl"></a>
+<a id="group-pl"></a>
 
 ## Powerline Symbols (7)
 
-Set pl-* de Nerd Fonts. Rango `U+E0A0`–`U+E0B3`.
+Nerd Fonts pl-* set. Range `U+E0A0`–`U+E0B3`.
 
-| Código | Carácter | Nombre / alias | Tipo | Tamaño (u) |
+| Codepoint | Character | Name / aliases | Kind | Size (u) |
 |---|---|---|---|---:|
 | `U+E0A0` | &#xE0A0; | pl-branch | nerd |  |
 | `U+E0A1` | &#xE0A1; | pl-current_line / pl-line_number | nerd |  |
@@ -10753,13 +10753,13 @@ Set pl-* de Nerd Fonts. Rango `U+E0A0`–`U+E0B3`.
 | `U+E0B2` | &#xE0B2; | pl-right_hard_divider | nerd |  |
 | `U+E0B3` | &#xE0B3; | pl-right_soft_divider | nerd |  |
 
-<a id="grupo-extra"></a>
+<a id="group-extra"></a>
 
 ## Progress Indicators (12)
 
-Set extra-* de Nerd Fonts. Rango `U+EE00`–`U+EE0B`.
+Nerd Fonts extra-* set. Range `U+EE00`–`U+EE0B`.
 
-| Código | Carácter | Nombre / alias | Tipo | Tamaño (u) |
+| Codepoint | Character | Name / aliases | Kind | Size (u) |
 |---|---|---|---|---:|
 | `U+EE00` | &#xEE00; | extra-progress_empty_left | nerd |  |
 | `U+EE01` | &#xEE01; | extra-progress_empty_mid | nerd |  |
@@ -10774,13 +10774,13 @@ Set extra-* de Nerd Fonts. Rango `U+EE00`–`U+EE0B`.
 | `U+EE0A` | &#xEE0A; | extra-progress_spinner_5 | nerd |  |
 | `U+EE0B` | &#xEE0B; | extra-progress_spinner_6 | nerd |  |
 
-<a id="grupo-pom"></a>
+<a id="group-pom"></a>
 
 ## Pomicons (11)
 
-Set pom-* de Nerd Fonts. Rango `U+E000`–`U+E00A`.
+Nerd Fonts pom-* set. Range `U+E000`–`U+E00A`.
 
-| Código | Carácter | Nombre / alias | Tipo | Tamaño (u) |
+| Codepoint | Character | Name / aliases | Kind | Size (u) |
 |---|---|---|---|---:|
 | `U+E000` | &#xE000; | pom-clean_code | nerd |  |
 | `U+E001` | &#xE001; | pom-pomodoro_done | nerd |  |
@@ -10794,13 +10794,13 @@ Set pom-* de Nerd Fonts. Rango `U+E000`–`U+E00A`.
 | `U+E009` | &#xE009; | pom-internal_interruption | nerd |  |
 | `U+E00A` | &#xE00A; | pom-external_interruption | nerd |  |
 
-<a id="grupo-iec"></a>
+<a id="group-iec"></a>
 
 ## IEC Power Symbols (5)
 
-Set iec-* de Nerd Fonts. Rango `U+23FB`–`U+2B58`.
+Nerd Fonts iec-* set. Range `U+23FB`–`U+2B58`.
 
-| Código | Carácter | Nombre / alias | Tipo | Tamaño (u) |
+| Codepoint | Character | Name / aliases | Kind | Size (u) |
 |---|---|---|---|---:|
 | `U+23FB` | &#x23FB; | iec-power | nerd |  |
 | `U+23FC` | &#x23FC; | iec-toggle_power | nerd |  |
@@ -10808,23 +10808,23 @@ Set iec-* de Nerd Fonts. Rango `U+23FB`–`U+2B58`.
 | `U+23FE` | &#x23FE; | iec-sleep_mode | nerd |  |
 | `U+2B58` | &#x2B58; | iec-power_off | nerd |  |
 
-<a id="grupo-indent"></a>
+<a id="group-indent"></a>
 
 ## Indent Guides (1)
 
-Set indent-* de Nerd Fonts. Rango `U+E621`–`U+E621`.
+Nerd Fonts indent-* set. Range `U+E621`–`U+E621`.
 
-| Código | Carácter | Nombre / alias | Tipo | Tamaño (u) |
+| Codepoint | Character | Name / aliases | Kind | Size (u) |
 |---|---|---|---|---:|
 | `U+E621` | &#xE621; | indent-dotted_guide / indent-line / indentation-line | nerd |  |
 
-<a id="grupo-base"></a>
+<a id="group-base"></a>
 
-## Base Hack (texto y símbolos no-PUA) (1,796)
+## Base Hack (text and non-PUA symbols) (1,796)
 
-Caracteres base de Hack 3.003; se excluyen controles sin representación. Rango `U+0020`–`U+FEFF`.
+Hack 3.003 base characters; non-rendering controls excluded. Range `U+0020`–`U+FEFF`.
 
-| Código | Carácter | Nombre / alias | Tipo | Tamaño (u) |
+| Codepoint | Character | Name / aliases | Kind | Size (u) |
 |---|---|---|---|---:|
 | `U+0020` | &#x0020; | SPACE | base |  |
 | `U+0021` | &#x0021; | EXCLAMATION MARK | base |  |

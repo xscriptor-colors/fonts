@@ -1,21 +1,21 @@
-# Salidas de los scripts — XFont
+# Script outputs — XFont
 
-Generado: 2026-12-31T15:24:07Z
+Generated: 2026-12-31T15:32:27Z
 
-Rutas relativas a la raíz del repositorio (`fonts/`); esta carpeta es `fonts/docs/`. Los logs históricos y actuales están en `build/logs/`.
+Paths are relative to the repository root (`fonts/`); this folder is `fonts/docs/en/`. Current and historical logs live in `build/logs/`.
 
-## Resumen de artefactos
+## Artifact summary
 
-- Fuentes TTF finales: **12** (`XFont-*`, `XFontMono-*`, `XFontPropo-*`)
-- Catálogo de glifos: **12,420** glifos en `docs/glifos.md`, `docs/glifos.csv`, `docs/glifos.json`, `docs/glifos-resumen.md`
-- x incrustada: 256 unidades (12.500% del em), trazo 12%, bbox `[969, -471, 1225, -215]`
-- Subsets web: 24 WOFF2 (`web/*.woff2`) + `web/fonts.css`
-- Datos de galería: `preview-glyphs.js`; página: `preview.html`
-- Símbolos custom: `src/symbols.json` -> `src/xglyphs.ttf` (7 glifos + .notdef)
+- Final TTF fonts: **12** (`XFont-*`, `XFontMono-*`, `XFontPropo-*`)
+- Glyph catalog: **12,420** glyphs in `docs/en/glyphs.md`, `docs/en/glyphs-summary.md`, `docs/glifos.csv`, `docs/glifos.json` and the Spanish versions `docs/es/glifos.md`, `docs/es/glifos-resumen.md`
+- Embedded x watermark: 256 units (12.500% of em), stroke 12%, bbox `[969, -471, 1225, -215]`
+- Web subsets: 24 WOFF2 files (`web/*.woff2`) plus `web/fonts.css`
+- Gallery data: `preview-glyphs.js`; page: `preview.html`
+- Custom symbols: `src/symbols.json` -> `src/xglyphs.ttf` (7 glyphs + .notdef)
 
-### Fuentes (de `manifest.json`)
+### Fonts (from `manifest.json`)
 
-| Archivo | Familia | Estilo | Bytes | Glifos | cmap | NF 3.5.1 | Brand | Micro-x | x incrustada | SHA-256 |
+| File | Family | Style | Bytes | Glyphs | cmap | NF 3.5.1 | Brand | Micro-x | Embedded x | SHA-256 |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---|
 | `XFont-Regular.ttf` | XFont | Regular | 3,119,172 | 12,447 | 12,422 | 10,617/10,617 | 2/2 | 5/5 | 12,421/12,421 | `84a12d496571fa82…` |
 | `XFont-Bold.ttf` | XFont | Bold | 3,129,684 | 12,529 | 12,498 | 10,617/10,617 | 2/2 | 5/5 | 12,503/12,503 | `06b15d2c3c890fbe…` |
@@ -30,11 +30,11 @@ Rutas relativas a la raíz del repositorio (`fonts/`); esta carpeta es `fonts/do
 | `XFontPropo-Italic.ttf` | XFont Propo | Italic | 3,152,212 | 12,479 | 12,448 | 10,617/10,617 | 2/2 | 5/5 | 12,453/12,453 | `e208dee8b4c4ffa0…` |
 | `XFontPropo-BoldItalic.ttf` | XFont Propo | Bold Italic | 3,158,816 | 12,482 | 12,450 | 10,617/10,617 | 2/2 | 5/5 | 12,456/12,456 | `b1c1b6d5af4477f4…` |
 
-Total: 12 fuentes, 37,650,092 bytes. SHA-256 completos en `manifest.json`.
+Total: 12 fonts, 37,650,092 bytes. Full SHA-256 hashes are in `manifest.json`.
 
-### Subsets web (`web_subsets.sh`)
+### Web subsets (`web_subsets.sh`)
 
-| Fuente | Base WOFF2 | Iconos WOFF2 |
+| Font | Base WOFF2 | Icons WOFF2 |
 |---|---:|---:|
 | `XFont-Bold` | 108,688 B | 1,007,564 B |
 | `XFont-BoldItalic` | 114,540 B | 1,007,672 B |
@@ -50,53 +50,69 @@ Total: 12 fuentes, 37,650,092 bytes. SHA-256 completos en `manifest.json`.
 | `XFontPropo-Regular` | 107,016 B | 1,012,208 B |
 | **Total** | **1,327,952 B** | **12,568,156 B** |
 
-Total web: 13,896,108 bytes. `web/fonts.css`: 5,134 bytes, 24 caras `@font-face`.
+Web total: 13,896,108 bytes. `web/fonts.css`: 5,134 bytes, 24 `@font-face` rules.
 
-### Archivos generados / documentación
+### Generated files / documentation
 
-| Archivo | Bytes |
+| File | Bytes |
 |---|---:|
-| `src/xglyphs.ttf` | 6,128 |
-| `src/symbols.json` | 30,066 |
-| `src/watermark.json` | 309 |
-| `preview-glyphs.js` | 807,003 |
-| `preview.html` | 20,787 |
+| `README.md` | 3,975 |
+| `ROADMAP.md` | 12,236 |
+| `CREDITS.md` | 7,061 |
 | `MANIFEST.md` | 2,878 |
 | `manifest.json` | 66,402 |
-| `docs/glifos.md` | 707,825 |
-| `docs/glifos.csv` | 866,388 |
-| `docs/glifos.json` | 2,358,571 |
-| `docs/glifos-resumen.md` | 2,919 |
-| `docs/README.md` | 5,355 |
-| `docs/scripts.md` | 14,989 |
-| `docs/licencias.md` | 3,060 |
 | `LICENSE` | 4,657 |
 | `OFL.txt` | 4,657 |
 | `LICENSE-MIT` | 1,076 |
-| `LICENSES/README.md` | 3,746 |
-| `LICENSES/XLinux-Kavrion-GPL.md` | 2,298 |
-| `LICENSES/GPL-3.0-or-later.txt` | 35,149 |
 | `.gitignore` | 301 |
+| `LICENSES/README.md` | 3,776 |
+| `LICENSES/XLinux-Kavrion-GPL.md` | 2,327 |
+| `LICENSES/GPL-3.0-or-later.txt` | 35,149 |
+| `src/xglyphs.ttf` | 6,128 |
+| `src/symbols.json` | 30,066 |
+| `src/watermark.json` | 309 |
+| `preview.html` | 20,787 |
+| `preview-glyphs.js` | 807,003 |
+| `web/fonts.css` | 5,134 |
+| `docs/README.md` | 1,608 |
+| `docs/en/README.md` | 1,864 |
+| `docs/en/fonts.md` | 3,427 |
+| `docs/en/usage.md` | 2,810 |
+| `docs/en/scripts.md` | 6,429 |
+| `docs/en/licensing.md` | 2,208 |
+| `docs/en/glyphs.md` | 707,752 |
+| `docs/en/glyphs-summary.md` | 2,851 |
+| `docs/en/outputs.md` | 14,855 |
+| `docs/es/README.md` | 4,352 |
+| `docs/es/fuentes.md` | 3,921 |
+| `docs/es/uso.md` | 3,055 |
+| `docs/es/scripts.md` | 5,862 |
+| `docs/es/licencias.md` | 2,720 |
+| `docs/es/glifos.md` | 707,874 |
+| `docs/es/glifos-resumen.md` | 2,956 |
+| `docs/es/salidas.md` | 15,021 |
+| `docs/glifos.csv` | 866,388 |
+| `docs/glifos.json` | 2,358,571 |
 
-## Verificación (`verify_family.py --write-manifest`)
+## Verification (`verify_family.py --write-manifest`)
 
 ```
-[OK] XFont-Regular.ttf: 3,119,172 bytes | 12,447 glifos | cmap 12,422 | NF 10,617/10,617 | base 1,548/1,548 | micro-x 5/5 | brand 2/2 | x en glifos 12,421/12,421
-[OK] XFont-Bold.ttf: 3,129,684 bytes | 12,529 glifos | cmap 12,498 | NF 10,617/10,617 | base 1,624/1,624 | micro-x 5/5 | brand 2/2 | x en glifos 12,503/12,503
-[OK] XFont-Italic.ttf: 3,127,632 bytes | 12,479 glifos | cmap 12,448 | NF 10,617/10,617 | base 1,568/1,568 | micro-x 5/5 | brand 2/2 | x en glifos 12,453/12,453
-[OK] XFont-BoldItalic.ttf: 3,134,228 bytes | 12,482 glifos | cmap 12,450 | NF 10,617/10,617 | base 1,570/1,570 | micro-x 5/5 | brand 2/2 | x en glifos 12,456/12,456
-[OK] XFontMono-Regular.ttf: 3,124,064 bytes | 12,447 glifos | cmap 12,422 | NF 10,617/10,617 | base 1,548/1,548 | micro-x 5/5 | brand 2/2 | x en glifos 12,421/12,421
-[OK] XFontMono-Bold.ttf: 3,134,580 bytes | 12,529 glifos | cmap 12,498 | NF 10,617/10,617 | base 1,624/1,624 | micro-x 5/5 | brand 2/2 | x en glifos 12,503/12,503
-[OK] XFontMono-Italic.ttf: 3,132,528 bytes | 12,479 glifos | cmap 12,448 | NF 10,617/10,617 | base 1,568/1,568 | micro-x 5/5 | brand 2/2 | x en glifos 12,453/12,453
-[OK] XFontMono-BoldItalic.ttf: 3,139,128 bytes | 12,482 glifos | cmap 12,450 | NF 10,617/10,617 | base 1,570/1,570 | micro-x 5/5 | brand 2/2 | x en glifos 12,456/12,456
-[OK] XFontPropo-Regular.ttf: 3,143,684 bytes | 12,447 glifos | cmap 12,422 | NF 10,617/10,617 | base 1,548/1,548 | micro-x 5/5 | brand 2/2 | x en glifos 12,421/12,421
-[OK] XFontPropo-Bold.ttf: 3,154,364 bytes | 12,529 glifos | cmap 12,498 | NF 10,617/10,617 | base 1,624/1,624 | micro-x 5/5 | brand 2/2 | x en glifos 12,503/12,503
-[OK] XFontPropo-Italic.ttf: 3,152,212 bytes | 12,479 glifos | cmap 12,448 | NF 10,617/10,617 | base 1,568/1,568 | micro-x 5/5 | brand 2/2 | x en glifos 12,453/12,453
-[OK] XFontPropo-BoldItalic.ttf: 3,158,816 bytes | 12,482 glifos | cmap 12,450 | NF 10,617/10,617 | base 1,570/1,570 | micro-x 5/5 | brand 2/2 | x en glifos 12,456/12,456
-OK: 12/12 fuentes verificadas, 37,650,092 bytes totales
+[OK] XFont-Regular.ttf: 3,119,172 bytes | 12,447 glyphs | cmap 12,422 | NF 10,617/10,617 | base 1,548/1,548 | micro-x 5/5 | brand 2/2 | x in glyphs 12,421/12,421
+[OK] XFont-Bold.ttf: 3,129,684 bytes | 12,529 glyphs | cmap 12,498 | NF 10,617/10,617 | base 1,624/1,624 | micro-x 5/5 | brand 2/2 | x in glyphs 12,503/12,503
+[OK] XFont-Italic.ttf: 3,127,632 bytes | 12,479 glyphs | cmap 12,448 | NF 10,617/10,617 | base 1,568/1,568 | micro-x 5/5 | brand 2/2 | x in glyphs 12,453/12,453
+[OK] XFont-BoldItalic.ttf: 3,134,228 bytes | 12,482 glyphs | cmap 12,450 | NF 10,617/10,617 | base 1,570/1,570 | micro-x 5/5 | brand 2/2 | x in glyphs 12,456/12,456
+[OK] XFontMono-Regular.ttf: 3,124,064 bytes | 12,447 glyphs | cmap 12,422 | NF 10,617/10,617 | base 1,548/1,548 | micro-x 5/5 | brand 2/2 | x in glyphs 12,421/12,421
+[OK] XFontMono-Bold.ttf: 3,134,580 bytes | 12,529 glyphs | cmap 12,498 | NF 10,617/10,617 | base 1,624/1,624 | micro-x 5/5 | brand 2/2 | x in glyphs 12,503/12,503
+[OK] XFontMono-Italic.ttf: 3,132,528 bytes | 12,479 glyphs | cmap 12,448 | NF 10,617/10,617 | base 1,568/1,568 | micro-x 5/5 | brand 2/2 | x in glyphs 12,453/12,453
+[OK] XFontMono-BoldItalic.ttf: 3,139,128 bytes | 12,482 glyphs | cmap 12,450 | NF 10,617/10,617 | base 1,570/1,570 | micro-x 5/5 | brand 2/2 | x in glyphs 12,456/12,456
+[OK] XFontPropo-Regular.ttf: 3,143,684 bytes | 12,447 glyphs | cmap 12,422 | NF 10,617/10,617 | base 1,548/1,548 | micro-x 5/5 | brand 2/2 | x in glyphs 12,421/12,421
+[OK] XFontPropo-Bold.ttf: 3,154,364 bytes | 12,529 glyphs | cmap 12,498 | NF 10,617/10,617 | base 1,624/1,624 | micro-x 5/5 | brand 2/2 | x in glyphs 12,503/12,503
+[OK] XFontPropo-Italic.ttf: 3,152,212 bytes | 12,479 glyphs | cmap 12,448 | NF 10,617/10,617 | base 1,568/1,568 | micro-x 5/5 | brand 2/2 | x in glyphs 12,453/12,453
+[OK] XFontPropo-BoldItalic.ttf: 3,158,816 bytes | 12,482 glyphs | cmap 12,450 | NF 10,617/10,617 | base 1,570/1,570 | micro-x 5/5 | brand 2/2 | x in glyphs 12,456/12,456
+OK: 12/12 fonts verified, 37,650,092 bytes total
 ```
 
-## Salidas de los scripts (extractos reales)
+## Script outputs (real excerpts)
 
 ### fetch_resources.sh
 
@@ -108,7 +124,7 @@ Recursos listos:
   refs/NerdFonts-glyphnames-3.5.1.json
 ```
 
-### make_symbol_font.py (generación de src/xglyphs.ttf)
+### make_symbol_font.py (src/xglyphs.ttf generation)
 
 ```text
 Fuente de símbolos: src/xglyphs.ttf | familia: XFont Symbols Regular | UPM: 2048 | advance: 1233
@@ -122,7 +138,7 @@ Fuente de símbolos: src/xglyphs.ttf | familia: XFont Symbols Regular | UPM: 204
 Glifos: 8 (incluye .notdef)
 ```
 
-### build_fonts.sh (última corrida)
+### build_fonts.sh (latest run)
 
 Log: `build/logs/build_all_watermark256.log`
 
@@ -159,7 +175,7 @@ Recursos listos:
 Build completo: 12 fuentes en font
 ```
 
-### rename_font.py + apply_micro_x.py + watermark_x.py (XFont-Regular.log, cola)
+### rename_font.py + apply_micro_x.py + watermark_x.py (XFont-Regular.log tail)
 
 ```text
 The glyph named square is mapped to U+F2F0.
@@ -188,7 +204,7 @@ Glifos custom corregidos en XFont-Regular.ttf: 7
 Watermark x en XFont-Regular.ttf: 12,421 glifos | omitidos vacíos: 21 | omitidos micro-x: 5 | x de 256u (stroke 12%) bbox [969, -471, 1225, -215] | +24,842 contornos
 ```
 
-### web_subsets.sh (última corrida)
+### web_subsets.sh (latest run)
 
 Log: `build/logs/web_all_watermark256.log`
 
@@ -234,7 +250,7 @@ Generado preview-glyphs.js: 12,420 glifos en 19 grupos | 807,003 bytes
 Codepoints mapeados en XFont-Regular.ttf: 12,422 | excluidos por control: 2
 ```
 
-### inspect_font.py XFont-Regular.ttf (extracto)
+### inspect_font.py XFont-Regular.ttf (excerpt)
 
 ```text
 Archivo: XFont-Regular.ttf
@@ -262,16 +278,17 @@ Cobertura: 10,617/10,617 (100.00%) | faltan: 0
 Codepoints del font ajenos a la referencia (texto base, etc.): 1,805
 ```
 
-### build_docs.py (esta generación)
+### build_docs.py (this run)
 
 ```text
-Catálogo: 12,420 glifos en 19 grupos -> docs/glifos.md, docs/glifos.csv, docs/glifos.json, docs/glifos-resumen.md
-Excluidos por control: 2 (U+0000, U+000D)
+Catalog: 12,420 glyphs in 19 groups -> docs/en/glyphs.md, docs/en/glyphs-summary.md, docs/es/glifos.md, docs/es/glifos-resumen.md, docs/glifos.csv, docs/glifos.json
+Outputs -> docs/en/outputs.md and docs/es/salidas.md
+Excluded controls: 2 (U+0000, U+000D)
 ```
 
-## Inventario de logs (`build/logs/`)
+## Log inventory (`build/logs/`)
 
-Total de logs: 36.
+Total logs: 36.
 
 | Log | Bytes |
 |---|---:|
@@ -312,4 +329,4 @@ Total de logs: 36.
 | `build/logs/web_all_watermark.log` | 345 |
 | `build/logs/web_all_watermark256.log` | 345 |
 
-Los logs de build por fuente (`XFont-*.log`) y de subsets (`*-web.log`) se sobrescriben en cada corrida; los resúmenes `build_all_*.log` / `web_all_*.log` conservan corridas anteriores.
+Per-font build logs (`XFont-*.log`) and subset logs (`*-web.log`) are overwritten on each run; `build_all_*.log` and `web_all_*.log` keep previous runs.

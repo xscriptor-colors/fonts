@@ -33,4 +33,4 @@ El set Font Logos 1.3.0 figura como **unlicensed** en la auditoría de Nerd Font
 - X Linux y Kavrion — proyectos y logos de X <x@xscriptor.com>, GPL-3.0-or-later; glifos de marca en XFont con autorización del propietario.
 - XFont — x incrustada, micro-x, scripts, documentación y preview: Copyright (c) 2026 X <x@xscriptor.com>, MIT; fuentes compiladas OFL 1.1.
 
-Ver también `../CREDITS.md` y `../docs/licencias.md`. Este documento no es asesoría legal.
+Ver también `../CREDITS.md`, `../docs/es/licencias.md` y `../docs/en/licensing.md`. Este documento no es asesoría legal.
