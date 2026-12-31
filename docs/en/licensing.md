@@ -6,7 +6,7 @@ Copyright holder for XFont's own work: X <x@xscriptor.com> (XFont / Xscriptor Au
 
 | Component | License | Files |
 |---|---|---|
-| Compiled fonts: `XFont*.ttf`, `web/*.woff2` | SIL OFL 1.1 | [../../LICENSE](../../LICENSE), [../../OFL.txt](../../OFL.txt) |
+| Compiled fonts: `XFont/XFont*.ttf`, `web/*.woff2` | SIL OFL 1.1 | [../../LICENSE](../../LICENSE), [../../OFL.txt](../../OFL.txt) |
 | Scripts, docs, preview and original separable designs (embedded x watermark, micro-x) | MIT | [../../LICENSE-MIT](../../LICENSE-MIT) |
 | Brand glyphs X Linux / Kavrion | GPL-3.0-or-later projects owned by X; glyphs included in XFont under OFL 1.1 with owner authorization | [../../LICENSES/XLinux-Kavrion-GPL.md](../../LICENSES/XLinux-Kavrion-GPL.md), [../../LICENSES/GPL-3.0-or-later.txt](../../LICENSES/GPL-3.0-or-later.txt) |
 | Hack 3.003 base | MIT + Bitstream Vera, reserved names "Bitstream" and "Vera" | [../../LICENSES/Hack-LICENSE.md](../../LICENSES/Hack-LICENSE.md) |

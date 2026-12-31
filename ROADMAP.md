@@ -1,7 +1,7 @@
 # ROADMAP — XFont completa (Hack Nerd Font + x incrustada + brand + micro-x)
 
 Repositorio: `github.com/xscriptor-colors/fonts` (raíz: `fonts/`)
-Investigación: `xfont/` · Salida, recursos y reproducción: `fonts/`
+Salida, recursos y reproducción: `fonts/`
 Estado: **COMPLETADO** (2026-12-31)
 
 ## Objetivo
@@ -38,7 +38,7 @@ Familia **XFont** completa y reproducible:
 | `XFontPropo-Italic.ttf` | XFont Propo | Italic | Propo | 3,152,212 | 12,479 | 10,617/10,617 | 2/2 | 12,453/12,453 |
 | `XFontPropo-BoldItalic.ttf` | XFont Propo | Bold Italic | Propo | 3,158,816 | 12,482 | 10,617/10,617 | 2/2 | 12,456/12,456 |
 
-Total: 37,650,092 bytes. SHA-256 y detalle por fuente: `fonts/MANIFEST.md`, `fonts/manifest.json`.
+Total: 37,650,092 bytes. SHA-256 y detalle por fuente: `XFont/MANIFEST.md`, `XFont/manifest.json`.
 
 ## Glifos propios
 
@@ -72,7 +72,7 @@ Diseño: x geométrica (dos trazos cruzados), centrada en la celda (avance 1233,
 
 ## Checklist de creación
 
-### Fase 0 — Investigación (en `xfont/`)
+### Fase 0 — Investigación (local, no incluida en el repo público)
 - [x] Cómo se crean Hack Nerd Font / font-patcher / sets de glifos.
 - [x] Herramientas, licencias, distribución web, cheatsheet.
 - [x] Viabilidad de crear una XFont bajo pedido.
@@ -126,7 +126,7 @@ Diseño: x geométrica (dos trazos cruzados), centrada en la celda (avance 1233,
 - [x] x incrustada verificada en todos los glifos con contorno (12,421–12,503 por estilo/variante; omitidos 21 vacíos + 5 micro-x).
 - [x] Nombres correctos (sin "Bitstream"/"Vera"; estilos RIBBI; PS names XFont-Regular, XFontMono-BoldItalic, XFontPropo-Italic, etc.).
 - [x] Licencias conservadas (nameID 0/13/14) + `LICENSES/` + `CREDITS.md`.
-- [x] `MANIFEST.md` / `manifest.json` generados (37,650,092 bytes totales).
+- [x] `XFont/MANIFEST.md` / `XFont/manifest.json` generados (37,650,092 bytes totales).
 
 ### Fase 7 — Empaquetado y extras
 - [x] `fonts/README.md` con uso, instalación, estructura y reproducción.

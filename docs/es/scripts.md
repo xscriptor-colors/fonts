@@ -18,7 +18,7 @@ python3 -m venv .venv
 |---|---|
 | `scripts/fetch_resources.sh` | Descarga y verifica por SHA-256 Hack 3.003, FontPatcher 3.5.1, FontForge AppImage 20251009 y `glyphnames.json`; deja `tools/`, `refs/` y `LICENSES/icons/`. Log: `build/logs/fetch_resources.log`. |
 | `scripts/build_fonts.sh [patrón]` | Parchea (`--complete`, `--custom`, `--mono` o `--variable-width-glyphs`), renombra y aplica micro-x, marca y x incrustada. Salida: 12 TTF, `src/xglyphs.ttf`, `build/raw/`, logs. |
-| `scripts/verify_family.py` | Verifica nombres, licencias, cobertura Nerd Fonts, base Hack, micro-x, marca y x incrustada. Con `--write-manifest` escribe `manifest.json` y `MANIFEST.md`; con `--splited` verifica la variante de `XFont-Splited/`; devuelve 1 si algo falla. |
+| `scripts/verify_family.py` | Verifica nombres, licencias, cobertura Nerd Fonts, base Hack, micro-x, marca y x incrustada. Con `--write-manifest` escribe `XFont/manifest.json` y `XFont/MANIFEST.md`; con `--splited` verifica la variante de `XFont-Splited/`; devuelve 1 si algo falla. |
 | `scripts/web_subsets.sh` | Genera `web/*-base.woff2`, `web/*-icons.woff2` y `web/fonts.css` (24 caras). |
 | `scripts/build_preview.py` | Genera `preview-glyphs.js` con los 12,420 glifos y 19 grupos. |
 | `scripts/build_splited.sh [patrón]` | Construye la variante de 12 TTF en `XFont-Splited/` (x incrustada solo en glifos de icono; familias `* Splited`). Variables `JOBS`, `PYTHON`, `FONTFORGE_APPIMAGE`. |
@@ -49,7 +49,7 @@ Para la variante Splited: `JOBS=6 scripts/build_splited.sh` y `.venv/bin/python 
 ## Opciones clave
 
 - **`scripts/build_fonts.sh [patrón]`**: el patrón es opcional y filtra por subcadena del nombre de salida (`XFont-Regular`, `XFontMono`, `XFontPropo`). Variables: `JOBS` (paralelismo, por defecto 4), `PYTHON` y `FONTFORGE_APPIMAGE` (si no, busca `fontforge` en `PATH`). Orden por fuente: `make_symbol_font.py`, `font-patcher`, `rename_font.py`, `apply_micro_x.py` y `watermark_x.py`.
-- **`scripts/verify_family.py`**: `--quiet` deja solo errores y resumen final; `--write-manifest` regenera `manifest.json` y `MANIFEST.md`.
+- **`scripts/verify_family.py`**: `--quiet` deja solo errores y resumen final; `--write-manifest` regenera `XFont/manifest.json` y `XFont/MANIFEST.md`.
 - **`scripts/web_subsets.sh`**: variables `JOBS` y `PYTHON`. Base: todos los no-PUA. Iconos: PUA `E000-F8FF`, `F0000-FFFFD` y `100000-10FFFD`. Reescribe `web/fonts.css` completo.
 - **`scripts/watermark_x.py archivo.ttf --config src/watermark.json --symbols src/symbols.json`**: lee `size` (256), `stroke` (12), `right_margin` (8), `bottom_margin` (12), `skip_empty` y `skip_micro`. Solo TTF (`glyf`).
 - **`scripts/apply_micro_x.py archivo.ttf --spec src/symbols.json`**: modifica in-place; `--output` cambia el destino. Falla si falta un codepoint del spec.
@@ -62,6 +62,6 @@ Para la variante Splited: `JOBS=6 scripts/build_splited.sh` y `.venv/bin/python 
 - `build/logs/<target>.log`: `font-patcher` + renombrado + `apply_micro_x.py` + `watermark_x.py` por TTF.
 - `build/logs/<target>-web.log`: subsets base e iconos por TTF.
 - `build/logs/build_all_*.log` y `web_all_*.log`: resúmenes de corridas completas; el más reciente es el vigente.
-- Artefactos: 12 TTF en la raíz, `src/xglyphs.ttf`, `web/*.woff2` + `web/fonts.css`, `preview-glyphs.js`, `manifest.json`, `MANIFEST.md` y el catálogo en `docs/`. Inventario, extractos y conteos en [salidas.md](salidas.md).
+- Artefactos: 12 TTF en `XFont/`, `src/xglyphs.ttf`, `web/*.woff2` + `web/fonts.css`, `preview-glyphs.js`, `XFont/manifest.json`, `XFont/MANIFEST.md` y el catálogo en `docs/`. Inventario, extractos y conteos en [salidas.md](salidas.md).
 
-Para limpiar la prueba temporal de kitty: `rm -rf /tmp/xfont-kitty`. Para reconstruir desde cero, borrá los TTF, `src/xglyphs.ttf`, `web/*`, `preview-glyphs.js`, `manifest.json`, `MANIFEST.md`, `docs/glifos.csv`, `docs/glifos.json` y los catálogos/salidas generados en `docs/es/` y `docs/en/`, y corré la reproducción completa.
+Para limpiar la prueba temporal de kitty: `rm -rf /tmp/xfont-kitty`. Para reconstruir desde cero, borrá los TTF, `src/xglyphs.ttf`, `web/*`, `preview-glyphs.js`, `XFont/manifest.json`, `XFont/MANIFEST.md`, `docs/glifos.csv`, `docs/glifos.json` y los catálogos/salidas generados en `docs/es/` y `docs/en/`, y corré la reproducción completa.

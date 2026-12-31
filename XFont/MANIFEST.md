@@ -1,6 +1,6 @@
 # MANIFEST — XFont
 
-Generado: 2026-12-31T14:49:09Z
+Generado: 2026-12-31T16:06:32Z
 
 - Base: Hack 3.003 (Regular, Bold, Italic, Bold Italic)
 - Glifos: Nerd Fonts 3.5.1 vía font-patcher v3.5.1 (`--complete`)
@@ -16,7 +16,7 @@ Generado: 2026-12-31T14:49:09Z
 | `XFont-Bold.ttf` | XFont | Bold | 3,129,684 | 12,529 | 12,498 | 10,617 | 10,617/10,617 | 1,624/1,624 | 5/5 | 2/2 | 12,503/12,503 | `06b15d2c3c890fbe…` |
 | `XFont-Italic.ttf` | XFont | Italic | 3,127,632 | 12,479 | 12,448 | 10,617 | 10,617/10,617 | 1,568/1,568 | 5/5 | 2/2 | 12,453/12,453 | `34aa5ef31f3f19ab…` |
 | `XFont-BoldItalic.ttf` | XFont | Bold Italic | 3,134,228 | 12,482 | 12,450 | 10,617 | 10,617/10,617 | 1,570/1,570 | 5/5 | 2/2 | 12,456/12,456 | `a18b6fd423148999…` |
-| `XFontMono-Regular.ttf` | XFont Mono | Regular | 3,124,064 | 12,447 | 12,422 | 10,617 | 10,617/10,617 | 1,548/1,548 | 5/5 | 2/2 | 12,421/12,421 | `1a8f8625fddfa9b7…` |
+| `XFontMono-Regular.ttf` | XFont Mono | Regular | 3,124,064 | 12,447 | 12,422 | 10,617 | 10,617/10,617 | 1,548/1,548 | 5/5 | 2/2 | 12,421/12,421 | `f68c7eb711afd0a1…` |
 | `XFontMono-Bold.ttf` | XFont Mono | Bold | 3,134,580 | 12,529 | 12,498 | 10,617 | 10,617/10,617 | 1,624/1,624 | 5/5 | 2/2 | 12,503/12,503 | `dee798c5284cbb5c…` |
 | `XFontMono-Italic.ttf` | XFont Mono | Italic | 3,132,528 | 12,479 | 12,448 | 10,617 | 10,617/10,617 | 1,568/1,568 | 5/5 | 2/2 | 12,453/12,453 | `9260e005a78130aa…` |
 | `XFontMono-BoldItalic.ttf` | XFont Mono | Bold Italic | 3,139,128 | 12,482 | 12,450 | 10,617 | 10,617/10,617 | 1,570/1,570 | 5/5 | 2/2 | 12,456/12,456 | `70a9b65b96c605dd…` |

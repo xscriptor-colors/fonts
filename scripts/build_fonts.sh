@@ -25,6 +25,7 @@ HACK_DIR="$ROOT/tools/Hack-v3.003/ttf"
 FONTFORGE_APPIMAGE="${FONTFORGE_APPIMAGE:-$ROOT/tools/FontForge-2025-10-09-Linux-x86_64.AppImage}"
 SYMBOLS_JSON="$ROOT/src/symbols.json"
 XGLYPHS="$ROOT/src/xglyphs.ttf"
+OUT_DIR="$ROOT/XFont"
 JOBS="${JOBS:-4}"
 PATTERN="${1:-}"
 
@@ -38,7 +39,7 @@ else
   exit 1
 fi
 
-mkdir -p "$ROOT/build/logs" "$ROOT/build/raw"
+mkdir -p "$ROOT/build/logs" "$ROOT/build/raw" "$OUT_DIR"
 "$PY" "$ROOT/scripts/make_symbol_font.py" "$XGLYPHS" --spec "$SYMBOLS_JSON" >"$ROOT/build/logs/symbols.log"
 
 build_one() {
@@ -72,11 +73,11 @@ build_one() {
     tail -n 20 "$log" >&2 || true
     return 1
   fi
-  "$PY" "$ROOT/scripts/rename_font.py" "$raw" "$ROOT/$target" \
+  "$PY" "$ROOT/scripts/rename_font.py" "$raw" "$OUT_DIR/$target" \
     --family "$family_name" --style "$style_name" >>"$log" 2>&1
-  "$PY" "$ROOT/scripts/apply_micro_x.py" "$ROOT/$target" \
+  "$PY" "$ROOT/scripts/apply_micro_x.py" "$OUT_DIR/$target" \
     --spec "$SYMBOLS_JSON" >>"$log" 2>&1
-  "$PY" "$ROOT/scripts/watermark_x.py" "$ROOT/$target" \
+  "$PY" "$ROOT/scripts/watermark_x.py" "$OUT_DIR/$target" \
     --config "$ROOT/src/watermark.json" --symbols "$SYMBOLS_JSON" >>"$log" 2>&1
   echo "[ok] $target"
 }
@@ -130,4 +131,4 @@ for variant in "${VARIANTS[@]}"; do
 done
 
 wait_group
-echo "Build completo: $(ls -1 "$ROOT"/XFont*.ttf 2>/dev/null | wc -l) fuentes en $ROOT"
+echo "Build completo: $(ls -1 "$OUT_DIR"/XFont*.ttf 2>/dev/null | wc -l) fuentes en $OUT_DIR"

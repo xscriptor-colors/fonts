@@ -5,6 +5,9 @@ __pycache__/
 *.pyo
 /scripts/__pycache__/
 
+# Investigación interna (no se sube)
+/xfont/
+
 # Herramientas descargadas (se regeneran con scripts/fetch_resources.sh)
 /tools/
 

@@ -1,6 +1,6 @@
 # MANIFEST — XFont Splited
 
-Generado: 2026-12-31T15:51:51Z
+Generado: 2026-12-31T16:04:37Z
 
 - Base: Hack 3.003 (Regular, Bold, Italic, Bold Italic)
 - Glifos: Nerd Fonts 3.5.1 vía font-patcher v3.5.1 (`--complete`)

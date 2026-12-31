@@ -12,11 +12,11 @@ from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-FONT_PATH = ROOT / "XFont-Regular.ttf"
+FONT_PATH = ROOT / "XFont" / "XFont-Regular.ttf"
 REF_PATH = ROOT / "refs" / "NerdFonts-glyphnames-3.5.1.json"
 SYMBOLS_PATH = ROOT / "src" / "symbols.json"
 WATERMARK_PATH = ROOT / "src" / "watermark.json"
-MANIFEST_PATH = ROOT / "manifest.json"
+MANIFEST_PATH = ROOT / "XFont" / "manifest.json"
 LOGS = ROOT / "build" / "logs"
 PUA_RANGES = ((0xE000, 0xF8FF), (0xF0000, 0xFFFFD), (0x100000, 0x10FFFD))
 
@@ -485,8 +485,9 @@ ARTIFACT_PATHS = [
     "README.md",
     "ROADMAP.md",
     "CREDITS.md",
-    "MANIFEST.md",
-    "manifest.json",
+    "XFont/README.md",
+    "XFont/MANIFEST.md",
+    "XFont/manifest.json",
     "LICENSE",
     "OFL.txt",
     "LICENSE-MIT",
@@ -576,7 +577,7 @@ def write_salidas(data, totals, generated):
     ]
     if manifest:
         lines.extend([
-            "### Fuentes (de `manifest.json`)",
+            "### Fuentes (de `XFont/manifest.json`)",
             "",
             "| Archivo | Familia | Estilo | Bytes | Glifos | cmap | NF 3.5.1 | Brand | Micro-x | x incrustada | SHA-256 |",
             "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|",
@@ -588,7 +589,7 @@ def write_salidas(data, totals, generated):
             )
         lines.extend([
             "",
-            f"Total: {manifest['totals']['fonts']} fuentes, {manifest['totals']['bytes']:,} bytes. SHA-256 completos en `manifest.json`.",
+            f"Total: {manifest['totals']['fonts']} fuentes, {manifest['totals']['bytes']:,} bytes. SHA-256 completos en `XFont/manifest.json`.",
             "",
         ])
     if web_rows:
@@ -688,7 +689,7 @@ def write_outputs_en(data, totals, generated):
     ]
     if manifest:
         lines.extend([
-            "### Fonts (from `manifest.json`)",
+            "### Fonts (from `XFont/manifest.json`)",
             "",
             "| File | Family | Style | Bytes | Glyphs | cmap | NF 3.5.1 | Brand | Micro-x | Embedded x | SHA-256 |",
             "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|",
@@ -700,7 +701,7 @@ def write_outputs_en(data, totals, generated):
             )
         lines.extend([
             "",
-            f"Total: {manifest['totals']['fonts']} fonts, {manifest['totals']['bytes']:,} bytes. Full SHA-256 hashes are in `manifest.json`.",
+            f"Total: {manifest['totals']['fonts']} fonts, {manifest['totals']['bytes']:,} bytes. Full SHA-256 hashes are in `XFont/manifest.json`.",
             "",
         ])
     if web_rows:

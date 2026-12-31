@@ -9,7 +9,7 @@ from pathlib import Path
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
-FONT = ROOT / "XFont-Regular.ttf"
+FONT = ROOT / "XFont" / "XFont-Regular.ttf"
 REF = ROOT / "refs" / "NerdFonts-glyphnames-3.5.1.json"
 SYMBOLS = ROOT / "src" / "symbols.json"
 OUT = ROOT / "preview-glyphs.js"

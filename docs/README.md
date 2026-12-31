@@ -14,11 +14,11 @@ Operational documentation for **XFont** (Hack 3.003 + Nerd Fonts 3.5.1 + brand g
 ## Project root
 
 - [../README.md](../README.md): main README (English)
+- [../XFont/README.md](../XFont/README.md): normal XFont fonts (12 TTF)
 - [../preview.html](../preview.html): interactive preview and 12,420-glyph gallery
-- [../MANIFEST.md](../MANIFEST.md) / [../manifest.json](../manifest.json): per-font metrics and SHA-256
+- [../XFont/MANIFEST.md](../XFont/MANIFEST.md) / [../XFont/manifest.json](../XFont/manifest.json): per-font metrics and SHA-256
 - [../ROADMAP.md](../ROADMAP.md): roadmap and checklist
 - [../CREDITS.md](../CREDITS.md): credits
 - [../LICENSES/README.md](../LICENSES/README.md): component license map
 - [../src/brand/README.md](../src/brand/README.md): brand glyph provenance
 - [../XFont-Splited/README.md](../XFont-Splited/README.md): Splited variant (embedded x only on icon glyphs; text without x)
-- [../xfont/README.md](../xfont/README.md): background research on patched fonts

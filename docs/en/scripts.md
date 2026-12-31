@@ -50,7 +50,7 @@ JOBS=6 scripts/web_subsets.sh
 ## Notes on key scripts
 
 - `build_fonts.sh` per target: generate `src/xglyphs.ttf` from `src/symbols.json`; run `font-patcher --complete --custom` (`--mono` for XFont Mono, `--variable-width-glyphs` for XFont Propo); `rename_font.py`; `apply_micro_x.py`; `watermark_x.py` last.
-- `verify_family.py` checks names, license records, 10,617/10,617 Nerd Fonts coverage plus the Hack base, exact micro-x bounds and advance, brand glyphs, and the last 8 points of every eligible glyph against the watermark. `--write-manifest` writes `manifest.json` and `MANIFEST.md`.
+- `verify_family.py` checks names, license records, 10,617/10,617 Nerd Fonts coverage plus the Hack base, exact micro-x bounds and advance, brand glyphs, and the last 8 points of every eligible glyph against the watermark. `--write-manifest` writes `XFont/manifest.json` and `XFont/MANIFEST.md`.
 - `src/watermark.json` sets `size` 256, `stroke` 12, `right_margin` 8, `bottom_margin` 12, `default_advance` 1233, `skip_empty`, `skip_micro`; watermark bbox is `[969, -471, 1225, -215]` on 2048 UPM. `src/symbols.json` carries `kind` (`micro`/`brand`) and `skip_watermark`, read by `watermark_x.py`, `verify_family.py`, `build_preview.py` and `build_docs.py`.
 - `web_subsets.sh` rewrites `web/fonts.css` (24 faces) each run, splitting base (non-PUA) and icon (PUA) subsets.
 - `build_preview.py` reads `XFont-Regular.ttf`, Nerd Fonts glyph names and `src/symbols.json`; writes `preview-glyphs.js`.
@@ -65,7 +65,7 @@ JOBS=6 scripts/web_subsets.sh
 - `build/logs/<target>-web.log`: subset generation per target.
 - `build/logs/build_all_*.log`, `build/logs/web_all_*.log`: full-run summaries (latest run is current).
 - `build/raw/<target>/`: intermediate patched TTFs.
-- Repository root: 12 `XFont*.ttf`, `manifest.json`, `MANIFEST.md`, `preview-glyphs.js`; `web/`: 24 WOFF2 + `fonts.css`; `docs/`: bilingual docs, catalogs and outputs.
+- Repository root: 12 `XFont/XFont*.ttf`, `XFont/manifest.json`, `XFont/MANIFEST.md`, `preview-glyphs.js`; `web/`: 24 WOFF2 + `fonts.css`; `docs/`: bilingual docs, catalogs and outputs.
 
 Real outputs, inventory and log excerpts are documented in [outputs.md](outputs.md).
 
@@ -75,4 +75,4 @@ Real outputs, inventory and log excerpts are documented in [outputs.md](outputs.
 rm -rf /tmp/xfont-kitty
 ```
 
-To rebuild from scratch, remove `XFont*.ttf`, `src/xglyphs.ttf`, `web/*`, `preview-glyphs.js`, `manifest.json`, `MANIFEST.md`, `docs/glifos.csv`, `docs/glifos.json`, `docs/en/glyphs.md`, `docs/en/glyphs-summary.md`, `docs/en/outputs.md`, `docs/es/glifos.md`, `docs/es/glifos-resumen.md` and `docs/es/salidas.md`, then run the full reproduction flow again. See [usage.md](usage.md) for installation and kitty tests and [licensing.md](licensing.md) for license terms.
+To rebuild from scratch, remove `XFont/XFont*.ttf`, `src/xglyphs.ttf`, `web/*`, `preview-glyphs.js`, `XFont/manifest.json`, `XFont/MANIFEST.md`, `docs/glifos.csv`, `docs/glifos.json`, `docs/en/glyphs.md`, `docs/en/glyphs-summary.md`, `docs/en/outputs.md`, `docs/es/glifos.md`, `docs/es/glifos-resumen.md` and `docs/es/salidas.md`, then run the full reproduction flow again. See [usage.md](usage.md) for installation and kitty tests and [licensing.md](licensing.md) for license terms.

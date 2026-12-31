@@ -4,7 +4,7 @@ XFont se distribuye con una licencia por componente. Titular de lo propio: X <x@
 
 | Componente | Licencia | Archivo |
 |---|---|---|
-| Fuentes compiladas (`XFont*.ttf`, `XFontMono*.ttf`, `XFontPropo*.ttf`, `web/*.woff2`) | SIL OFL 1.1 | [../../LICENSE](../../LICENSE), [../../OFL.txt](../../OFL.txt) |
+| Fuentes compiladas (`XFont/XFont*.ttf`, `XFontMono*.ttf`, `XFontPropo*.ttf`, `web/*.woff2`) | SIL OFL 1.1 | [../../LICENSE](../../LICENSE), [../../OFL.txt](../../OFL.txt) |
 | Scripts, documentación, preview y diseños propios (x incrustada, micro-x) | MIT | [../../LICENSE-MIT](../../LICENSE-MIT) |
 | Glifos de marca X Linux y Kavrion | Origen GPL-3.0-or-later (proyectos de X); incluidos en XFont bajo OFL 1.1 con autorización del dueño | [../../LICENSES/XLinux-Kavrion-GPL.md](../../LICENSES/XLinux-Kavrion-GPL.md), [../../LICENSES/GPL-3.0-or-later.txt](../../LICENSES/GPL-3.0-or-later.txt) |
 | Base Hack 3.003 | MIT + Bitstream Vera (nombres reservados "Bitstream" y "Vera") | [../../LICENSES/Hack-LICENSE.md](../../LICENSES/Hack-LICENSE.md) |

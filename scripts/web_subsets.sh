@@ -32,7 +32,7 @@ STYLES=(
 
 subset_one() {
   local target="$1"
-  local font="$ROOT/${target}.ttf"
+  local font="$ROOT/XFont/${target}.ttf"
   if [[ ! -f "$font" ]]; then
     echo "Error: falta $font" >&2
     return 1

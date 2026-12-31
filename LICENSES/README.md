@@ -6,7 +6,7 @@ XFont es un proyecto **multi-licencia por componente**. Este archivo explica qu�
 
 | Componente / rutas | Licencia | Archivo de licencia |
 |---|---|---|
-| Fuentes compiladas: `XFont*.ttf`, `XFontMono*.ttf`, `XFontPropo*.ttf`, `web/*.woff2` | **SIL Open Font License 1.1** | `../OFL.txt` (copia en `../LICENSE`) |
+| Fuentes compiladas: `XFont/XFont*.ttf`, `XFontMono*.ttf`, `XFontPropo*.ttf`, `web/*.woff2` | **SIL Open Font License 1.1** | `../OFL.txt` (copia en `../LICENSE`) |
 | Código y documentación propia: `scripts/`, `docs/`, `README.md`, `CREDITS.md`, `preview.html`, `preview-glyphs.js`, `web/fonts.css` | **MIT** | `../LICENSE-MIT` |
 | Diseños propios: x incrustada (watermark) y glifos extra micro-x (`src/symbols.json` U+F1B00–U+F1B04, `src/watermark.json`) | **MIT** (donde son separables del binario; el binario combinado se distribuye bajo OFL 1.1) | `../LICENSE-MIT` |
 | Glifos de marca `xfont-xlinux` (U+F1B05) y `xfont-kavrion` (U+F1B06) y assets en `src/brand/` | Origen **GPL-3.0-or-later** (proyectos X Linux y Kavrion); incluidos en XFont bajo OFL 1.1 con autorización del propietario del copyright | `XLinux-Kavrion-GPL.md`, `GPL-3.0-or-later.txt` |

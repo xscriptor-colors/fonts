@@ -1,6 +1,6 @@
 # Salidas de los scripts — XFont
 
-Generado: 2026-12-31T16:00:03Z
+Generado: 2026-12-31T16:07:16Z
 
 Rutas relativas a la raíz del repositorio (`fonts/`); esta carpeta es `fonts/docs/es/`. Los logs históricos y actuales están en `build/logs/`.
 
@@ -13,7 +13,7 @@ Rutas relativas a la raíz del repositorio (`fonts/`); esta carpeta es `fonts/do
 - Datos de galería: `preview-glyphs.js`; página: `preview.html`
 - Símbolos custom: `src/symbols.json` -> `src/xglyphs.ttf` (7 glifos + .notdef)
 
-### Fuentes (de `manifest.json`)
+### Fuentes (de `XFont/manifest.json`)
 
 | Archivo | Familia | Estilo | Bytes | Glifos | cmap | NF 3.5.1 | Brand | Micro-x | x incrustada | SHA-256 |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---|
@@ -21,7 +21,7 @@ Rutas relativas a la raíz del repositorio (`fonts/`); esta carpeta es `fonts/do
 | `XFont-Bold.ttf` | XFont | Bold | 3,129,684 | 12,529 | 12,498 | 10,617/10,617 | 2/2 | 5/5 | 12,503/12,503 | `06b15d2c3c890fbe…` |
 | `XFont-Italic.ttf` | XFont | Italic | 3,127,632 | 12,479 | 12,448 | 10,617/10,617 | 2/2 | 5/5 | 12,453/12,453 | `34aa5ef31f3f19ab…` |
 | `XFont-BoldItalic.ttf` | XFont | Bold Italic | 3,134,228 | 12,482 | 12,450 | 10,617/10,617 | 2/2 | 5/5 | 12,456/12,456 | `a18b6fd423148999…` |
-| `XFontMono-Regular.ttf` | XFont Mono | Regular | 3,124,064 | 12,447 | 12,422 | 10,617/10,617 | 2/2 | 5/5 | 12,421/12,421 | `1a8f8625fddfa9b7…` |
+| `XFontMono-Regular.ttf` | XFont Mono | Regular | 3,124,064 | 12,447 | 12,422 | 10,617/10,617 | 2/2 | 5/5 | 12,421/12,421 | `f68c7eb711afd0a1…` |
 | `XFontMono-Bold.ttf` | XFont Mono | Bold | 3,134,580 | 12,529 | 12,498 | 10,617/10,617 | 2/2 | 5/5 | 12,503/12,503 | `dee798c5284cbb5c…` |
 | `XFontMono-Italic.ttf` | XFont Mono | Italic | 3,132,528 | 12,479 | 12,448 | 10,617/10,617 | 2/2 | 5/5 | 12,453/12,453 | `9260e005a78130aa…` |
 | `XFontMono-BoldItalic.ttf` | XFont Mono | Bold Italic | 3,139,128 | 12,482 | 12,450 | 10,617/10,617 | 2/2 | 5/5 | 12,456/12,456 | `70a9b65b96c605dd…` |
@@ -30,42 +30,43 @@ Rutas relativas a la raíz del repositorio (`fonts/`); esta carpeta es `fonts/do
 | `XFontPropo-Italic.ttf` | XFont Propo | Italic | 3,152,212 | 12,479 | 12,448 | 10,617/10,617 | 2/2 | 5/5 | 12,453/12,453 | `e208dee8b4c4ffa0…` |
 | `XFontPropo-BoldItalic.ttf` | XFont Propo | Bold Italic | 3,158,816 | 12,482 | 12,450 | 10,617/10,617 | 2/2 | 5/5 | 12,456/12,456 | `b1c1b6d5af4477f4…` |
 
-Total: 12 fuentes, 37,650,092 bytes. SHA-256 completos en `manifest.json`.
+Total: 12 fuentes, 37,650,092 bytes. SHA-256 completos en `XFont/manifest.json`.
 
 ### Subsets web (`web_subsets.sh`)
 
 | Fuente | Base WOFF2 | Iconos WOFF2 |
 |---|---:|---:|
-| `XFont-Bold` | 108,688 B | 1,007,564 B |
-| `XFont-BoldItalic` | 114,540 B | 1,007,672 B |
-| `XFont-Italic` | 112,236 B | 1,007,420 B |
-| `XFont-Regular` | 106,972 B | 1,008,152 B |
-| `XFontMono-Bold` | 108,708 B | 1,121,676 B |
-| `XFontMono-BoldItalic` | 114,588 B | 1,122,172 B |
-| `XFontMono-Italic` | 112,212 B | 1,121,764 B |
-| `XFontMono-Regular` | 106,932 B | 1,122,196 B |
-| `XFontPropo-Bold` | 108,804 B | 1,012,352 B |
-| `XFontPropo-BoldItalic` | 114,804 B | 1,012,264 B |
-| `XFontPropo-Italic` | 112,452 B | 1,012,716 B |
-| `XFontPropo-Regular` | 107,016 B | 1,012,208 B |
-| **Total** | **1,327,952 B** | **12,568,156 B** |
+| `XFont-Bold` | 108,700 B | 1,007,680 B |
+| `XFont-BoldItalic` | 114,376 B | 1,008,372 B |
+| `XFont-Italic` | 112,132 B | 1,007,592 B |
+| `XFont-Regular` | 106,916 B | 1,007,384 B |
+| `XFontMono-Bold` | 108,764 B | 1,122,156 B |
+| `XFontMono-BoldItalic` | 114,616 B | 1,122,560 B |
+| `XFontMono-Italic` | 112,196 B | 1,121,600 B |
+| `XFontMono-Regular` | 106,944 B | 1,121,780 B |
+| `XFontPropo-Bold` | 108,904 B | 1,012,704 B |
+| `XFontPropo-BoldItalic` | 114,812 B | 1,012,288 B |
+| `XFontPropo-Italic` | 112,404 B | 1,012,648 B |
+| `XFontPropo-Regular` | 107,152 B | 1,012,896 B |
+| **Total** | **1,327,916 B** | **12,569,660 B** |
 
-Total web: 13,896,108 bytes. `web/fonts.css`: 5,134 bytes, 24 caras `@font-face`.
+Total web: 13,897,576 bytes. `web/fonts.css`: 5,134 bytes, 24 caras `@font-face`.
 
 ### Archivos generados / documentación
 
 | Archivo | Bytes |
 |---|---:|
-| `README.md` | 4,383 |
-| `ROADMAP.md` | 12,236 |
-| `CREDITS.md` | 7,061 |
-| `MANIFEST.md` | 2,878 |
-| `manifest.json` | 66,402 |
+| `README.md` | 4,419 |
+| `ROADMAP.md` | 12,247 |
+| `CREDITS.md` | 7,067 |
+| `XFont/README.md` | 2,035 |
+| `XFont/MANIFEST.md` | 2,878 |
+| `XFont/manifest.json` | 67,384 |
 | `LICENSE` | 4,657 |
 | `OFL.txt` | 4,657 |
 | `LICENSE-MIT` | 1,076 |
-| `.gitignore` | 301 |
-| `LICENSES/README.md` | 3,776 |
+| `.gitignore` | 348 |
+| `LICENSES/README.md` | 3,782 |
 | `LICENSES/XLinux-Kavrion-GPL.md` | 2,327 |
 | `LICENSES/GPL-3.0-or-later.txt` | 35,149 |
 | `src/xglyphs.ttf` | 6,128 |
@@ -74,25 +75,25 @@ Total web: 13,896,108 bytes. `web/fonts.css`: 5,134 bytes, 24 caras `@font-face`
 | `preview.html` | 20,787 |
 | `preview-glyphs.js` | 807,003 |
 | `web/fonts.css` | 5,134 |
-| `docs/README.md` | 1,785 |
-| `docs/en/README.md` | 2,011 |
-| `docs/en/fonts.md` | 3,804 |
-| `docs/en/names.md` | 3,840 |
-| `docs/en/usage.md` | 2,988 |
-| `docs/en/scripts.md` | 6,868 |
-| `docs/en/licensing.md` | 2,208 |
+| `docs/README.md` | 1,800 |
+| `docs/en/README.md` | 2,035 |
+| `docs/en/fonts.md` | 3,834 |
+| `docs/en/names.md` | 3,842 |
+| `docs/en/usage.md` | 3,000 |
+| `docs/en/scripts.md` | 6,916 |
+| `docs/en/licensing.md` | 2,214 |
 | `docs/en/glyphs.md` | 707,752 |
 | `docs/en/glyphs-summary.md` | 2,851 |
-| `docs/en/outputs.md` | 15,876 |
-| `docs/es/README.md` | 4,502 |
-| `docs/es/fuentes.md` | 4,110 |
-| `docs/es/nombres.md` | 3,941 |
-| `docs/es/uso.md` | 3,196 |
-| `docs/es/scripts.md` | 6,329 |
-| `docs/es/licencias.md` | 2,720 |
+| `docs/en/outputs.md` | 15,994 |
+| `docs/es/README.md` | 4,538 |
+| `docs/es/fuentes.md` | 4,140 |
+| `docs/es/nombres.md` | 3,944 |
+| `docs/es/uso.md` | 3,205 |
+| `docs/es/scripts.md` | 6,377 |
+| `docs/es/licencias.md` | 2,726 |
 | `docs/es/glifos.md` | 707,874 |
 | `docs/es/glifos-resumen.md` | 2,956 |
-| `docs/es/salidas.md` | 16,008 |
+| `docs/es/salidas.md` | 16,126 |
 | `docs/glifos.csv` | 866,388 |
 | `docs/glifos.json` | 2,358,571 |
 | `XFont-Splited/README.md` | 2,954 |
@@ -295,7 +296,7 @@ Excluidos por control: 2 (U+0000, U+000D)
 
 ## Inventario de logs (`build/logs/`)
 
-Total de logs: 49.
+Total de logs: 51.
 
 | Log | Bytes |
 |---|---:|
@@ -314,7 +315,7 @@ Total de logs: 49.
 | `build/logs/XFontMono-Italic-web.log` | 470 |
 | `build/logs/XFontMono-Italic.log` | 11,921 |
 | `build/logs/XFontMono-Regular-web.log` | 470 |
-| `build/logs/XFontMono-Regular.log` | 11,924 |
+| `build/logs/XFontMono-Regular.log` | 11,922 |
 | `build/logs/XFontPropo-Bold-web.log` | 470 |
 | `build/logs/XFontPropo-Bold.log` | 11,910 |
 | `build/logs/XFontPropo-BoldItalic-web.log` | 470 |
@@ -345,6 +346,8 @@ Total de logs: 49.
 | `build/logs/splited-XFontSplited-Italic.log` | 12,025 |
 | `build/logs/splited-XFontSplited-Regular.log` | 12,028 |
 | `build/logs/symbols.log` | 548 |
+| `build/logs/test_build_xfont_dir.log` | 441 |
+| `build/logs/test_web_xfont_dir.log` | 340 |
 | `build/logs/web_all_brand.log` | 345 |
 | `build/logs/web_all_watermark.log` | 345 |
 | `build/logs/web_all_watermark256.log` | 345 |

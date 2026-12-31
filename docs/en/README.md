@@ -26,7 +26,7 @@ Spanish documentation: [../es/README.md](../es/README.md).
 
 - [../../README.md](../../README.md): main README
 - [../../preview.html](../../preview.html): interactive preview and 12,420-glyph gallery
-- [../../MANIFEST.md](../../MANIFEST.md) and [../../manifest.json](../../manifest.json): per-font metrics and SHA-256
+- [../../XFont/MANIFEST.md](../../XFont/MANIFEST.md) and [../../XFont/manifest.json](../../XFont/manifest.json): per-font metrics and SHA-256
 - [../../ROADMAP.md](../../ROADMAP.md): roadmap and checklist
 - [../../CREDITS.md](../../CREDITS.md): credits
 - [../../LICENSES/README.md](../../LICENSES/README.md): component license map

@@ -9,7 +9,7 @@ git clone https://github.com/xscriptor-colors/fonts && cd fonts
 ## Local install
 
 ```sh
-cp XFont*.ttf ~/.local/share/fonts/
+cp XFont/XFont*.ttf ~/.local/share/fonts/
 fc-cache -f
 fc-list | grep -i XFont
 ```
@@ -46,7 +46,7 @@ Test the fonts in kitty without installing them system-wide:
 
 ```sh
 mkdir -p /tmp/xfont-kitty/fonts /tmp/xfont-kitty/cache
-ln -sf "$PWD"/XFont*.ttf /tmp/xfont-kitty/fonts/
+ln -sf "$PWD"/XFont/XFont*.ttf /tmp/xfont-kitty/fonts/
 cat > /tmp/xfont-kitty/fonts.conf <<'EOF'
 <?xml version="1.0"?>
 <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">

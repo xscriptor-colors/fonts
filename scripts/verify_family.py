@@ -259,7 +259,7 @@ def main():
 
     ref_meta, ref_codes = load_reference()
     spec = load_spec()
-    target_dir = ROOT / "XFont-Splited" if args.splited else ROOT
+    target_dir = ROOT / ("XFont-Splited" if args.splited else "XFont")
     variants = [
         {"key": variant["key"] + ("Splited" if args.splited else ""), "family": variant["family"] + (" Splited" if args.splited else ""), "mode": variant["mode"]}
         for variant in VARIANTS

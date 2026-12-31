@@ -61,7 +61,7 @@ Otros conjuntos automáticos: Braille (Unicode), Box Drawing, Heavy Angle Bracke
 
 ## Licencias de XFont
 
-- **Fuentes compiladas** (`XFont*.ttf`, `web/*.woff2`): **SIL OFL 1.1** — `LICENSE` y `OFL.txt`; Copyright (c) 2026 X <x@xscriptor.com>, con avisos de Hack/Bitstream Vera y de los sets de Nerd Fonts en `LICENSES/`.
+- **Fuentes compiladas** (`XFont/XFont*.ttf`, `web/*.woff2`): **SIL OFL 1.1** — `LICENSE` y `OFL.txt`; Copyright (c) 2026 X <x@xscriptor.com>, con avisos de Hack/Bitstream Vera y de los sets de Nerd Fonts en `LICENSES/`.
 - **Scripts, docs, preview, x incrustada, micro-x** (lo propio separable): **MIT** — `LICENSE-MIT`.
 - **Glifos de marca X Linux / Kavrion**: origen GPL-3.0-or-later (proyectos de X), incluidos en XFont bajo OFL 1.1 con autorización del propietario — `LICENSES/XLinux-Kavrion-GPL.md` y `LICENSES/GPL-3.0-or-later.txt`.
 - **Terceros**: ver `LICENSES/README.md`, `LICENSES/icons/README.md` y `refs/`.

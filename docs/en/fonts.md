@@ -6,11 +6,11 @@ XFont ships 12 static TTFs: three widths × four styles. Files use `XFont-<Style
 
 | Family | Style | File pattern | Icon behavior |
 |---|---|---|---|
-| XFont | Regular, Bold, Italic, Bold Italic | `XFont-*.ttf` | Standard: icons ~1.5 cells wide, 1-cell advance |
+| XFont | Regular, Bold, Italic, Bold Italic | `XFont/XFont-*.ttf` | Standard: icons ~1.5 cells wide, 1-cell advance |
 | XFont Mono | Regular, Bold, Italic, Bold Italic | `XFontMono-*.ttf` | Forced monospace: icons 1 cell wide |
 | XFont Propo | Regular, Bold, Italic, Bold Italic | `XFontPropo-*.ttf` | Proportional icons |
 
-Total size of the 12 TTFs is 37,650,092 bytes. Per-file metrics and SHA-256 hashes are in [../../MANIFEST.md](../../MANIFEST.md) and [../../manifest.json](../../manifest.json).
+Total size of the 12 TTFs is 37,650,092 bytes. Per-file metrics and SHA-256 hashes are in [../../XFont/MANIFEST.md](../../XFont/MANIFEST.md) and [../../XFont/manifest.json](../../XFont/manifest.json).
 
 ## Glyph composition
 

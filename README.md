@@ -22,7 +22,7 @@ XFont is a typeface family derived from Hack 3.003 with all Nerd Fonts 3.5.1 gly
 | XFont Mono | `XFontMono-*.ttf` | Forced monospace: icons 1 cell wide |
 | XFont Propo | `XFontPropo-*.ttf` | Proportional icons |
 
-Every family includes Regular, Bold, Italic and Bold Italic. See `MANIFEST.md` and `manifest.json` for SHA-256 hashes and per-file metrics.
+Every family includes Regular, Bold, Italic and Bold Italic. See `XFont/MANIFEST.md` and `XFont/manifest.json` for SHA-256 hashes and per-file metrics.
 
 ## Quick start
 
@@ -35,7 +35,7 @@ git clone https://github.com/xscriptor-colors/fonts && cd fonts
 Install locally:
 
 ```sh
-cp XFont*.ttf ~/.local/share/fonts/
+cp XFont/XFont*.ttf ~/.local/share/fonts/
 fc-cache -f
 fc-list | grep -i XFont
 ```
@@ -51,7 +51,7 @@ Temporary kitty test without installing:
 
 ```sh
 mkdir -p /tmp/xfont-kitty/fonts /tmp/xfont-kitty/cache
-ln -sf "$PWD"/XFont*.ttf /tmp/xfont-kitty/fonts/
+ln -sf "$PWD"/XFont/XFont*.ttf /tmp/xfont-kitty/fonts/
 cat > /tmp/xfont-kitty/fonts.conf <<'EOF'
 <?xml version="1.0"?>
 <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
@@ -76,13 +76,13 @@ Clean up with `rm -rf /tmp/xfont-kitty`. See `docs/en/usage.md` for details.
 - `docs/en/outputs.md`: generated outputs inventory.
 - `docs/en/glyphs.md` and `docs/en/glyphs-summary.md`: generated glyph catalog.
 - `docs/en/licensing.md`: license summary; full map in `LICENSES/README.md`.
-- `ROADMAP.md`, `CREDITS.md`, `MANIFEST.md`, `src/brand/README.md`: roadmap, credits, manifest and brand provenance.
+- `ROADMAP.md`, `CREDITS.md`, `XFont/MANIFEST.md`, `src/brand/README.md`: roadmap, credits, manifest and brand provenance.
 - `docs/es/README.md`: Spanish documentation.
 - `docs/es/nombres.md`: nombres de familia, estilo, PostScript e interfaces (kitty, CSS, apps, fontconfig, LaTeX).
 
 ## License
 
-- Compiled fonts (`XFont*.ttf`, `web/*.woff2`): SIL OFL 1.1 (`LICENSE`, `OFL.txt`).
+- Compiled fonts (`XFont/XFont*.ttf`, `web/*.woff2`): SIL OFL 1.1 (`LICENSE`, `OFL.txt`).
 - Scripts, documentation, preview and original separable designs (embedded x watermark, micro-x): MIT (`LICENSE-MIT`).
 - Brand glyphs X Linux / Kavrion: GPL-3.0-or-later projects owned by X; glyphs included in XFont under OFL 1.1 with owner authorization (`LICENSES/XLinux-Kavrion-GPL.md`, `LICENSES/GPL-3.0-or-later.txt`).
 - Font Logos (`linux-*`): unlicensed upstream, included by `--complete`.

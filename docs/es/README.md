@@ -17,7 +17,7 @@ Cada familia usa los sufijos `-Regular`, `-Bold`, `-Italic` y `-BoldItalic` en e
 
 | Familia | Archivos | Iconos |
 |---|---|---|
-| `XFont` | `XFont-*.ttf` | estándar: ~1.5 celdas, avance de 1 celda |
+| `XFont` | `XFont/XFont-*.ttf` | estándar: ~1.5 celdas, avance de 1 celda |
 | `XFont Mono` | `XFontMono-*.ttf` | 1 celda, monoespaciado forzado |
 | `XFont Propo` | `XFontPropo-*.ttf` | proporcionales |
 
@@ -31,7 +31,7 @@ Instalar en Linux:
 
 ```sh
 git clone https://github.com/xscriptor-colors/fonts && cd fonts
-cp XFont*.ttf ~/.local/share/fonts/
+cp XFont/XFont*.ttf ~/.local/share/fonts/
 fc-cache -f
 fc-list | grep -i XFont
 ```
@@ -50,7 +50,7 @@ Probar en kitty sin instalar (temporal):
 ```sh
 cd fonts
 mkdir -p /tmp/xfont-kitty/fonts /tmp/xfont-kitty/cache
-ln -sf "$PWD"/XFont*.ttf /tmp/xfont-kitty/fonts/
+ln -sf "$PWD"/XFont/XFont*.ttf /tmp/xfont-kitty/fonts/
 cat > /tmp/xfont-kitty/fonts.conf <<'EOF'
 <?xml version="1.0"?>
 <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
@@ -77,8 +77,8 @@ Al cerrar, limpiar con `rm -rf /tmp/xfont-kitty`. Más detalle en [uso.md](uso.m
 | [glifos.md](glifos.md) y [glifos-resumen.md](glifos-resumen.md) | Catálogo completo y resumen por grupo; datos en [../glifos.csv](../glifos.csv) y [../glifos.json](../glifos.json) |
 | [licencias.md](licencias.md) | OFL 1.1, MIT, glifos de marca y Font Logos |
 
-Versión en inglés: [../en/README.md](../en/README.md), [../en/glyphs.md](../en/glyphs.md), [../en/glyphs-summary.md](../en/glyphs-summary.md) y [../en/outputs.md](../en/outputs.md). En la raíz del repo: [README.md](../../README.md), [MANIFEST.md](../../MANIFEST.md), [CREDITS.md](../../CREDITS.md), [ROADMAP.md](../../ROADMAP.md) y el mapa de licencias en [LICENSES/README.md](../../LICENSES/README.md).
+Versión en inglés: [../en/README.md](../en/README.md), [../en/glyphs.md](../en/glyphs.md), [../en/glyphs-summary.md](../en/glyphs-summary.md) y [../en/outputs.md](../en/outputs.md). En la raíz del repo: [README.md](../../README.md), [XFont/MANIFEST.md](../../XFont/MANIFEST.md), [CREDITS.md](../../CREDITS.md), [ROADMAP.md](../../ROADMAP.md) y el mapa de licencias en [LICENSES/README.md](../../LICENSES/README.md).
 
 ## Licencias
 
-Las fuentes compiladas (`XFont*.ttf`, `web/*.woff2`) van bajo **SIL OFL 1.1**; scripts, documentación, preview y diseños propios (x incrustada, micro-x) bajo **MIT**. Los glifos de marca X Linux y Kavrion provienen de proyectos GPL-3.0-or-later de X y se incluyen en XFont bajo OFL 1.1 con autorización del dueño. Font Logos (`linux-*`) figura como unlicensed en upstream y se incluye por `--complete`. Titular: X <x@xscriptor.com>. Resumen en [licencias.md](licencias.md); este texto no es asesoría legal.
+Las fuentes compiladas (`XFont/XFont*.ttf`, `web/*.woff2`) van bajo **SIL OFL 1.1**; scripts, documentación, preview y diseños propios (x incrustada, micro-x) bajo **MIT**. Los glifos de marca X Linux y Kavrion provienen de proyectos GPL-3.0-or-later de X y se incluyen en XFont bajo OFL 1.1 con autorización del dueño. Font Logos (`linux-*`) figura como unlicensed en upstream y se incluye por `--complete`. Titular: X <x@xscriptor.com>. Resumen en [licencias.md](licencias.md); este texto no es asesoría legal.

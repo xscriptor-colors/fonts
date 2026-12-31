@@ -7,10 +7,10 @@ Cómo llamar a XFont y a XFont Splited desde terminales, CSS, apps de escritorio
 | Uso | Familia normal | Familia Splited (x solo en iconos) | Archivos |
 |---|---|---|---|
 | Terminal / monoespaciado | `XFont Mono` | `XFont Mono Splited` | `XFontMono-*.ttf` / `XFontMonoSplited-*.ttf` |
-| Ancho estándar Nerd Font | `XFont` | `XFont Splited` | `XFont-*.ttf` / `XFontSplited-*.ttf` |
+| Ancho estándar Nerd Font | `XFont` | `XFont Splited` | `XFont/XFont-*.ttf` / `XFontSplited-*.ttf` |
 | Proporcional / GUI | `XFont Propo` | `XFont Propo Splited` | `XFontPropo-*.ttf` / `XFontPropoSplited-*.ttf` |
 
-Las fuentes Splited están en `XFont-Splited/`; las normales, en la raíz del repo.
+Las fuentes normales están en `XFont/`; las Splited, en `XFont-Splited/`.
 
 ## Estilos y nombres PostScript
 
@@ -97,5 +97,5 @@ fc-match "XFont Mono Splited:bold:italic"
 | Familia (mono) | `XFont Mono` | `XFont Mono Splited` |
 | Familia (estándar) | `XFont` | `XFont Splited` |
 | Familia (proporcional) | `XFont Propo` | `XFont Propo Splited` |
-| Archivos | `XFont*.ttf` | `XFontSplited-*.ttf`, `XFontMonoSplited-*.ttf`, `XFontPropoSplited-*.ttf` en `XFont-Splited/` |
+| Archivos | `XFont/XFont*.ttf` | `XFontSplited-*.ttf`, `XFontMonoSplited-*.ttf`, `XFontPropoSplited-*.ttf` en `XFont-Splited/` |
 | Ejemplos PostScript | `XFontMono-Regular`, `XFontMono-BoldItalic` | `XFontMonoSplited-Regular`, `XFontMonoSplited-BoldItalic` |

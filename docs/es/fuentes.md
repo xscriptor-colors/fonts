@@ -8,11 +8,11 @@ Cada familia cubre los estilos Regular, Bold, Italic y Bold Italic, con los sufi
 
 | Familia | Archivos | Iconos | Notas |
 |---|---|---|---|
-| `XFont` | `XFont-*.ttf` | ~1.5 celdas, avance de 1 celda | estándar |
+| `XFont` | `XFont/XFont-*.ttf` | ~1.5 celdas, avance de 1 celda | estándar |
 | `XFont Mono` | `XFontMono-*.ttf` | 1 celda | monoespaciado forzado |
 | `XFont Propo` | `XFontPropo-*.ttf` | proporcionales | iconos de ancho variable |
 
-La matriz completa son 3 variantes × 4 estilos = 12 TTF, con 12,447–12,529 glifos por archivo y 37,650,092 bytes en total. Bytes y SHA-256 por fuente en [../../MANIFEST.md](../../MANIFEST.md) y [../../manifest.json](../../manifest.json). No es una fuente variable: cada estilo es un archivo.
+La matriz completa son 3 variantes × 4 estilos = 12 TTF, con 12,447–12,529 glifos por archivo y 37,650,092 bytes en total. Bytes y SHA-256 por fuente en [../../XFont/MANIFEST.md](../../XFont/MANIFEST.md) y [../../XFont/manifest.json](../../XFont/manifest.json). No es una fuente variable: cada estilo es un archivo.
 
 ## Composición de glifos
 

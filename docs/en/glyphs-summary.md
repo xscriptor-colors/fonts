@@ -1,6 +1,6 @@
 # Glyph summary — XFont
 
-Generated: 2026-12-31T16:00:03Z
+Generated: 2026-12-31T16:07:16Z
 
 - Font analyzed: `XFont-Regular.ttf` (Regular)
 - Codepoints mapped in cmap: 12,422

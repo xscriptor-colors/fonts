@@ -6,16 +6,16 @@ Los nombres exactos de familia, estilo, PostScript y por interfaz (kitty, CSS, a
 
 ## Instalación local
 
-Los 12 TTF están en la raíz del repo. En Linux:
+Los 12 TTF están en `XFont/`. En Linux:
 
 ```sh
 cd fonts
-cp XFont*.ttf ~/.local/share/fonts/
+cp XFont/XFont*.ttf ~/.local/share/fonts/
 fc-cache -f
 fc-list | grep -i XFont
 ```
 
-Tras copiarlos quedan disponibles las familias `XFont`, `XFont Mono` y `XFont Propo`, cada una con Regular, Bold, Italic y Bold Italic. En kitty, por ejemplo: `font_family="XFont Mono"`. Para desinstalar, borrá los `XFont*.ttf` de `~/.local/share/fonts/` y repetí `fc-cache -f`.
+Tras copiarlos quedan disponibles las familias `XFont`, `XFont Mono` y `XFont Propo`, cada una con Regular, Bold, Italic y Bold Italic. En kitty, por ejemplo: `font_family="XFont Mono"`. Para desinstalar, borrá los `XFont/XFont*.ttf` de `~/.local/share/fonts/` y repetí `fc-cache -f`.
 
 ## Uso web
 
@@ -41,7 +41,7 @@ Este flujo usa un fontconfig temporal en `/tmp/xfont-kitty` y no toca la instala
 ```sh
 cd fonts
 mkdir -p /tmp/xfont-kitty/fonts /tmp/xfont-kitty/cache
-ln -sf "$PWD"/XFont*.ttf /tmp/xfont-kitty/fonts/
+ln -sf "$PWD"/XFont/XFont*.ttf /tmp/xfont-kitty/fonts/
 cat > /tmp/xfont-kitty/fonts.conf <<'EOF'
 <?xml version="1.0"?>
 <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
